@@ -111,17 +111,47 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 .sh-fps .fpsbox.warn{color:#ffd166}
 .sh-fps .fpsbox.bad{color:#ff7b7b}
 .sh-fps .fpsbox i{font-style:normal;opacity:.55;margin-left:5px;font-size:10px}
+/* 竖屏不再强行旋转整块弹窗：让战斗界面铺满整屏，避免半屏黑边与触控错位 */
+@media (orientation:portrait){
+ .game-modal-overlay.fullscreen-3d .game-modal{width:100vw!important;height:100vh!important;max-width:100vw!important;max-height:100vh!important;transform:none!important;transform-origin:center center!important;position:fixed!important;top:0!important;left:0!important;border-radius:0!important}
+}
+.shooter-container #shooter-canvas{object-fit:fill!important}
+/* 4 个功能键拆成独立按键，各自定位 */
+.sh-fps .btns.split{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;display:block;pointer-events:none!important;gap:0!important;padding:0!important;margin:0!important}
+.sh-fps .btns.split button{position:absolute;pointer-events:auto;margin:0;box-shadow:0 2px 12px rgba(0,0,0,.45)}
+.shooter-te .sh-fps .btns.split button{outline:2px dashed #ffd166!important;outline-offset:3px}
+.shooter-te #joystick-base.te-on,.shooter-te #fire-btn.te-on,.shooter-te .sh-fps .btns.split button.te-on{outline:3px solid #ffd166!important;outline-offset:3px}
 #sh-touch-edit{position:absolute;left:0;right:0;top:0;z-index:30;display:none;align-items:center;gap:10px;padding:8px 12px;background:rgba(8,12,20,.92);border-bottom:1px solid rgba(255,255,255,.2);font-size:12px;color:#fff;pointer-events:auto}
 #sh-touch-edit.show{display:flex}
 #sh-touch-edit span{flex:1 1 auto;opacity:.85;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sh-touch-edit input[type=range]{width:96px}
-#sh-touch-edit button{font-size:11px;padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#sh-touch-edit button{font-size:11px;padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 #sh-touch-edit button.primary{background:#f5b301;border-color:#f5b301;color:#111;font-weight:800}
-.shooter-te #joystick-base,.shooter-te #fire-btn,.shooter-te .sh-fps .btns{outline:2px dashed #ffd166!important;outline-offset:4px}
+.shooter-te #joystick-base,.shooter-te #fire-btn{outline:2px dashed #ffd166!important;outline-offset:4px}
 .shooter-te #fire-btn{z-index:22}
 .shooter-te #joystick-base{z-index:22}
 .shooter-te .sh-fps .btns{z-index:21}
 .shooter-te #joystick-base,.shooter-te #fire-btn,.shooter-te .sh-fps .btns{touch-action:none}
+/* 窄屏（手机竖屏）HUD 紧凑化，避免互相遮挡 */
+@media (max-width:520px){
+ .sh-fps .topbar{font-size:15px;padding:4px 10px;gap:8px;top:6px}
+ .sh-fps .topbar em{font-size:12px;min-width:40px}
+ .sh-fps .roundinfo{display:none}
+ .sh-fps .radar{width:104px;height:104px;top:74px;right:12px}
+ .sh-fps .radar canvas{width:100%;height:100%}
+ .sh-fps .fpsbox{left:14px;bottom:186px}
+ .sh-fps .hp{left:14px;bottom:126px}
+ .sh-fps .hp b{font-size:24px}
+ .sh-fps .money{left:14px;bottom:100px;font-size:13px}
+ .sh-fps .ammo{right:14px;bottom:126px}
+ .sh-fps .ammo b{font-size:24px}
+ .sh-fps .wname{right:16px;bottom:110px;font-size:9px}
+ .sh-fps .buy{width:min(560px,94%)}
+ .sh-fps .prog{bottom:236px;width:200px}
+ #sh-touch-edit{padding:6px 10px;gap:8px;font-size:11px}
+ #sh-touch-edit input[type=range]{width:70px}
+ #sh-touch-edit button{padding:4px 8px;font-size:10px}
+}
 @media (pointer:coarse){
  .sh-fps .radar{backdrop-filter:none}
  .sh-fps .btns button{backdrop-filter:none}
@@ -172,9 +202,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  .sh-fps .hp{bottom:132px;left:16px}
  .sh-fps .hp b{font-size:24px}
  .sh-fps .money{bottom:110px;left:16px;font-size:13px}
- .sh-fps .ammo{right:132px;bottom:54px}
+ .sh-fps .ammo{right:150px;bottom:70px}
  .sh-fps .ammo b{font-size:22px}
- .sh-fps .wname{right:134px;bottom:38px;font-size:9px}
+ .sh-fps .wname{right:152px;bottom:52px;font-size:9px}
  .sh-fps .prog{bottom:150px;width:180px}
  .sh-fps .topbar{font-size:15px;padding:4px 10px;top:8px}
  .sh-fps .topbar em{font-size:12px;min-width:42px}
@@ -341,32 +371,43 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   const useActive = () => using || isDown("use");
 
   /* ============================================================
-     2.5 触控布局（手机 / 平板：可拖动位置 + 调整大小）
+     2.5 触控布局（手机 / 平板：每个按键可单独拖动 + 单独调整大小）
      ============================================================ */
+  const btnBuyEl = hud.querySelector("#sh-buybtn");
+  const btnsWrap = hud.querySelector(".btns");
+  const TOUCH_KEYS = ["stick", "fire", "buy", "use", "jump", "reload"];
+  const TOUCH_LABEL = { stick: "摇杆", fire: "开火", buy: "买", use: "用", jump: "跳", reload: "换" };
+  const TOUCH_EL = {
+    stick: joystickBase, fire: fireBtn,
+    buy: btnBuyEl, use: useBtn, jump: jumpBtn, reload: reloadBtn
+  };
   const TOUCH_DEFAULT = {
-    stick: { x: 0.14, y: 0.85 },
-    fire: { x: 0.85, y: 0.83 },
-    btns: { x: 0.93, y: 0.42 },
-    scale: 1
+    stick: { x: 0.2, y: 0.8, s: 1 },
+    fire: { x: 0.84, y: 0.82, s: 1 },
+    buy: { x: 0.9, y: 0.55, s: 1 },
+    use: { x: 0.9, y: 0.45, s: 1 },
+    jump: { x: 0.9, y: 0.35, s: 1 },
+    reload: { x: 0.9, y: 0.25, s: 1 }
   };
   let touchLayoutSaved = false;
   let touchLayout = JSON.parse(JSON.stringify(TOUCH_DEFAULT));
   try {
-    const savedTL = JSON.parse(localStorage.getItem("cs2_touch_v1") || "null");
+    const savedTL = JSON.parse(localStorage.getItem("cs2_touch_v2") || "null");
     if (savedTL) {
       touchLayoutSaved = true;
-      ["stick", "fire", "btns"].forEach((k) => {
-        if (savedTL[k] && isFinite(savedTL[k].x) && isFinite(savedTL[k].y)) {
-          touchLayout[k].x = Math.min(0.95, Math.max(0.05, savedTL[k].x));
-          touchLayout[k].y = Math.min(0.95, Math.max(0.05, savedTL[k].y));
+      TOUCH_KEYS.forEach((k) => {
+        const v = savedTL[k];
+        if (v && isFinite(v.x) && isFinite(v.y)) {
+          touchLayout[k].x = Math.min(0.96, Math.max(0.04, v.x));
+          touchLayout[k].y = Math.min(0.96, Math.max(0.04, v.y));
         }
+        if (v && isFinite(v.s)) touchLayout[k].s = Math.min(2, Math.max(0.6, v.s));
       });
-      if (isFinite(savedTL.scale)) touchLayout.scale = Math.min(1.5, Math.max(0.7, savedTL.scale));
     }
   } catch (e) {}
-  const btnsWrap = hud.querySelector(".btns");
+
   function saveTouchLayout() {
-    try { localStorage.setItem("cs2_touch_v1", JSON.stringify(touchLayout)); } catch (e) {}
+    try { localStorage.setItem("cs2_touch_v2", JSON.stringify(touchLayout)); } catch (e) {}
   }
   function placeTouch(el, p) {
     if (!el) return;
@@ -375,52 +416,66 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     el.style.right = "auto";
     el.style.bottom = "auto";
     el.style.transformOrigin = "50% 50%";
-    el.style.transform = "translate(-50%,-50%) scale(" + touchLayout.scale + ")";
+    el.style.transform = "translate(-50%,-50%) scale(" + p.s + ")";
   }
-  // 读取元素按原始 CSS 摆放时的位置，作为本设备的默认布局（各机型屏幕尺寸自适应）
-  function measureDefaultPos(el) {
-    if (!el) return null;
+  // 量取元素在原始 CSS 下的位置（累加 offset，不受旋转/缩放影响），作为本机默认布局
+  function measureDefaultPos(el, host) {
+    if (!el || !host) return null;
     const prev = el.style.cssText;
     el.style.left = ""; el.style.top = ""; el.style.right = ""; el.style.bottom = "";
-    el.style.transform = "";
-    const ow = el.offsetWidth, oh = el.offsetHeight;
-    const op = el.offsetParent || el.parentElement;
-    const pw = op ? op.clientWidth : 1, ph = op ? op.clientHeight : 1;
+    el.style.transform = ""; el.style.position = "";
+    let x = 0, y = 0, w = 0, h = 0, n = el, guard = 0;
+    while (n && n !== host && guard++ < 12) {
+      x += n.offsetLeft; y += n.offsetTop;
+      if (n === el) { w = n.offsetWidth; h = n.offsetHeight; }
+      n = n.offsetParent;
+    }
+    const pw = host.clientWidth || 1, ph = host.clientHeight || 1;
     let res = null;
-    if (ow > 0 && oh > 0 && pw > 0 && ph > 0) {
+    if (w > 0 && h > 0) {
       res = {
-        x: Math.min(0.95, Math.max(0.05, (el.offsetLeft + ow / 2) / pw)),
-        y: Math.min(0.95, Math.max(0.05, (el.offsetTop + oh / 2) / ph))
+        x: Math.min(0.96, Math.max(0.04, (x + w / 2) / pw)),
+        y: Math.min(0.96, Math.max(0.04, (y + h / 2) / ph))
       };
     }
     el.style.cssText = prev;
     return res;
   }
   function initTouchDefaults() {
-    if (touchLayoutSaved) return;
-    const st = measureDefaultPos(joystickBase);
-    const fi = measureDefaultPos(fireBtn);
-    const bw = measureDefaultPos(btnsWrap);
-    if (st) touchLayout.stick = st;
-    if (fi) touchLayout.fire = fi;
-    if (bw) touchLayout.btns = bw;
-    touchLayout.scale = 1;
+    if (btnsWrap.classList.contains("split")) btnsWrap.classList.remove("split");
+    if (!touchLayoutSaved) {
+      const st = measureDefaultPos(joystickBase, container);
+      const fi = measureDefaultPos(fireBtn, container);
+      if (st) { touchLayout.stick.x = st.x; touchLayout.stick.y = st.y; }
+      if (fi) { touchLayout.fire.x = fi.x; touchLayout.fire.y = fi.y; }
+      TOUCH_KEYS.slice(2).forEach((k) => {
+        const r = measureDefaultPos(TOUCH_EL[k], hud);
+        if (r) { touchLayout[k].x = r.x; touchLayout[k].y = r.y; }
+      });
+      TOUCH_KEYS.forEach((k) => { touchLayout[k].s = 1; });
+    }
+    btnsWrap.classList.add("split");
   }
 
+  let teSelected = "stick";
   function applyTouchLayout() {
-    placeTouch(joystickBase, touchLayout.stick);
-    placeTouch(fireBtn, touchLayout.fire);
-    placeTouch(btnsWrap, touchLayout.btns);
-    JOY_R = 40 * touchLayout.scale;
+    TOUCH_KEYS.forEach((k) => placeTouch(TOUCH_EL[k], touchLayout[k]));
+    JOY_R = 40 * touchLayout.stick.s;
     const sl = document.getElementById("sh-te-size");
-    if (sl) sl.value = String(Math.round(touchLayout.scale * 100));
+    if (sl) sl.value = String(Math.round(touchLayout[teSelected].s * 100));
+    const lb = document.getElementById("sh-te-sel");
+    if (lb) lb.textContent = TOUCH_LABEL[teSelected];
+    TOUCH_KEYS.forEach((k) => {
+      const el = TOUCH_EL[k];
+      if (el) el.classList.toggle("te-on", k === teSelected);
+    });
   }
 
   const touchEditBar = document.createElement("div");
   touchEditBar.id = "sh-touch-edit";
   touchEditBar.innerHTML =
-    '<span>拖动黄色虚线框调整位置 · 滑块调大小</span>' +
-    '<input type="range" id="sh-te-size" min="70" max="150" step="5" value="100">' +
+    '<span>拖动移动 · 点选后调大小 · 当前：<b id="sh-te-sel">摇杆</b></span>' +
+    '<input type="range" id="sh-te-size" min="60" max="200" step="5" value="100">' +
     '<button id="sh-te-reset">重置</button>' +
     '<button id="sh-te-done" class="primary">完成</button>';
   container.appendChild(touchEditBar);
@@ -448,7 +503,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     updateTouchUI();
   }
   let dragTarget = null;
-  // 页面在竖屏下会给外层套 90° 旋转，这里用矩阵把屏幕位移换算回元素本地坐标
+  // 页面在竖屏下可能给外层套了旋转，这里用矩阵把屏幕位移换算回元素本地坐标
   function elementScreenMatrix(el) {
     let m = new DOMMatrix();
     let n = el;
@@ -469,6 +524,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     el.addEventListener("pointerdown", (e) => {
       if (!touchEditing) return;
       e.preventDefault(); e.stopPropagation();
+      teSelected = key;
+      applyTouchLayout();
       const p = touchLayout[key];
       let inv = null;
       try { inv = elementScreenMatrix(el).inverse(); } catch (err) { inv = null; }
@@ -479,11 +536,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (!touchEditing || !dragTarget) return;
     e.preventDefault();
     const d = localDelta(dragTarget.inv, e.clientX - dragTarget.sx, e.clientY - dragTarget.sy);
-    const w = dragTarget.el.parentElement.clientWidth || 1;
-    const h = dragTarget.el.parentElement.clientHeight || 1;
+    const host = dragTarget.el.parentElement;
+    const w = (host && host.clientWidth) || container.clientWidth || 1;
+    const h = (host && host.clientHeight) || container.clientHeight || 1;
     const p = touchLayout[dragTarget.key];
-    p.x = Math.min(0.95, Math.max(0.05, dragTarget.px + d[0] / w));
-    p.y = Math.min(0.95, Math.max(0.05, dragTarget.py + d[1] / h));
+    p.x = Math.min(0.96, Math.max(0.04, dragTarget.px + d[0] / w));
+    p.y = Math.min(0.96, Math.max(0.04, dragTarget.py + d[1] / h));
     placeTouch(dragTarget.el, p);
   }, true);
   const endDrag = () => {
@@ -494,9 +552,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   document.addEventListener("pointerup", endDrag, true);
   document.addEventListener("pointercancel", endDrag, true);
 
-  enableTouchDrag(joystickBase, "stick");
-  enableTouchDrag(fireBtn, "fire");
-  enableTouchDrag(btnsWrap, "btns");
+  TOUCH_KEYS.forEach((k) => enableTouchDrag(TOUCH_EL[k], k));
 
   touchEditBar.querySelector("#sh-te-done").addEventListener("click", (e) => { e.stopPropagation(); exitTouchEdit(); });
   touchEditBar.querySelector("#sh-te-reset").addEventListener("click", (e) => {
@@ -508,7 +564,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     saveTouchLayout();
   });
   touchEditBar.querySelector("#sh-te-size").addEventListener("input", (e) => {
-    touchLayout.scale = parseFloat(e.target.value) / 100;
+    touchLayout[teSelected].s = parseFloat(e.target.value) / 100;
     applyTouchLayout();
   });
 
@@ -1039,7 +1095,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     player.hp = 100; player.alive = true; player.hasBomb = false;
     stopSpectate();
     player.vel.set(0, 0, 0);
-    player.zoom = false; camera.fov = parseInt(fovSlider.value, 10) || 74; camera.updateProjectionMatrix();
+    player.zoom = false; applyCameraFov();
     crossEl.classList.remove("hide");
 
     if (!keepWeapon) player.primary = null;
@@ -1246,6 +1302,100 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (btns) btns.style.display = show ? "" : "none";
     hud.classList.toggle("kbui", !show);
   }
+  /* ---------- 手机横屏优先：真实像素铺满 + 竖屏引导 ---------- */
+  const gameModal = (container.closest && container.closest(".game-modal")) || container.parentElement || null;
+  const vv = window.visualViewport || null;
+  let forcePortraitPlay = false;
+
+  const rotateStyle = document.createElement("style");
+  rotateStyle.textContent = `
+#sh-rotate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:rgba(4,7,12,.95);color:#fff;text-align:center;padding:26px 22px;-webkit-user-select:none;user-select:none}
+#sh-rotate.on{display:flex}
+#sh-rotate .ic{width:66px;height:118px;border:3px solid #ffd166;border-radius:14px;position:relative;animation:shRot 2.1s ease-in-out infinite}
+#sh-rotate .ic:after{content:"";position:absolute;left:50%;bottom:7px;width:26px;height:4px;border-radius:2px;background:#ffd166;transform:translateX(-50%)}
+#sh-rotate b{font-size:18px;font-weight:900;letter-spacing:2px}
+#sh-rotate span{font-size:12px;opacity:.7;line-height:1.8;max-width:270px}
+#sh-rotate button{margin-top:4px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.08);color:#fff;font-size:12px;letter-spacing:1px}
+#sh-rotate button:active{background:rgba(255,209,102,.8);color:#111}
+@keyframes shRot{0%,22%{transform:rotate(0)}62%,100%{transform:rotate(90deg)}}
+`;
+document.head.appendChild(rotateStyle);
+
+  let rotateVeil = null;
+  let pausedByOrient = false;
+  if (IS_TOUCH_DEVICE) {
+    rotateVeil = document.createElement("div");
+    rotateVeil.id = "sh-rotate";
+    rotateVeil.innerHTML = '<div class="ic"></div><b>请把手机横过来</b>'
+      + '<span>横屏才能看到完整战场。若手机开了「竖屏锁定」，请先关掉再横向持机。</span>'
+      + '<button type="button">仍要竖着玩</button>';
+    (gameModal || document.body).appendChild(rotateVeil);
+    rotateVeil.querySelector("button").addEventListener("click", (e) => {
+      e.stopPropagation();
+      forcePortraitPlay = true;
+      fitGameLayer();
+      resize();
+    });
+  }
+
+  function viewportWH() {
+    const w = Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 0);
+    const h = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 0);
+    return { w: w || 360, h: h || 640 };
+  }
+
+  // 手机端用 visualViewport 的真实像素把战斗层钉满整块屏幕：
+  // 不再依赖 100vh/100vw（地址栏、工具栏会让 vh 与实际可视区不一致，画面被压成一条）
+  function fitGameLayer() {
+    if (!IS_TOUCH_DEVICE || !gameModal) return;
+    const { w, h } = viewportWH();
+    const px = [["width", w], ["height", h], ["max-width", w], ["max-height", h]];
+    for (const [k, v] of px) gameModal.style.setProperty(k, v + "px", "important");
+    gameModal.style.setProperty("position", "fixed", "important");
+    gameModal.style.setProperty("left", "0px", "important");
+    gameModal.style.setProperty("top", "0px", "important");
+    gameModal.style.setProperty("margin", "0", "important");
+    gameModal.style.setProperty("transform", "none", "important");
+    gameModal.style.setProperty("transform-origin", "0 0", "important");
+    orientationRelayout(w, h);
+    const needVeil = !!rotateVeil && !forcePortraitPlay && h > w * 1.02;
+    if (rotateVeil) rotateVeil.classList.toggle("on", needVeil);
+    // 竖屏引导期间暂停对局，免得玩家还没横过来回合就开始走时间
+    if (needVeil && running) { pausedByOrient = true; pause(); }
+    else if (!needVeil && pausedByOrient) { pausedByOrient = false; resume(); }
+  }
+
+  // 横竖屏切换后，未被用户自定义过的布局要按新朝向重新量取，否则按键会挤成一堆
+  let lastOrient = null;
+  function orientationRelayout(w, h) {
+    if (!IS_TOUCH_DEVICE) return;
+    const cur = h > w ? 1 : 0;
+    if (lastOrient === null) { lastOrient = cur; return; }
+    if (cur === lastOrient) return;
+    lastOrient = cur;
+    if (touchLayoutSaved) return;
+    initTouchDefaults();
+    applyTouchLayout();
+    updateTouchUI();
+  }
+
+  // 进游戏先尝试全屏 + 锁横屏（Android 生效；iOS 会失败，靠上面的竖屏引导兜底）
+  function requestLandscape() {
+    if (!IS_TOUCH_DEVICE) return;
+    const el = gameModal || document.documentElement;
+    try {
+      const fs = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      const ret = fs ? fs.call(el, { navigationUI: "hide" }) : null;
+      Promise.resolve(ret).then(() => {
+        try {
+          if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+        } catch (e) {}
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
 
   function applyLook(dx, dy) {
     const s = 0.0022 * sensitivity * (player.zoom ? 0.45 : 1);
@@ -1316,8 +1466,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   function toggleZoom() {
     player.zoom = !player.zoom;
-    camera.fov = player.zoom ? 26 : (parseInt(fovSlider.value, 10) || 74);
-    camera.updateProjectionMatrix();
+    applyCameraFov();
     crossEl.classList.toggle("hide", player.zoom);
   }
 
@@ -1458,10 +1607,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     sensitivity = parseFloat(e.target.value);
     sensVal.textContent = sensitivity.toFixed(1) + "x";
   });
-  fovSlider.addEventListener("input", (e) => {
-    camera.fov = parseInt(e.target.value, 10);
-    camera.updateProjectionMatrix();
-    fovVal.textContent = camera.fov + "°";
+  fovSlider.addEventListener("input", () => {
+    applyCameraFov();
+    fovVal.textContent = baseFovValue() + "°";
   });
   settingBtn.addEventListener("click", () => { settingsPanel.classList.remove("hidden"); pause(); });
   closeSettingsBtn.addEventListener("click", () => { settingsPanel.classList.add("hidden"); settingsPanel.classList.remove("kbmode"); bindTarget = null; renderBinds(); resume(); });
@@ -2166,12 +2314,32 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     rafId = requestAnimationFrame(frame);
   }
 
+  function baseFovValue() {
+    const v = parseInt(fovSlider.value, 10);
+    return isFinite(v) && v > 30 ? v : 74;
+  }
+  // 竖屏时保持横向视野不被压扁：自动加大纵向 FOV（上限 106°）
+  function applyCameraFov() {
+    if (player.zoom) {
+      camera.fov = 26;
+    } else {
+      const a = camera.aspect || 1;
+      let f = baseFovValue();
+      if (a < 1) {
+        const tanH = Math.tan(f * Math.PI / 360) * 1.6;
+        f = Math.min(106, 2 * Math.atan(tanH / Math.max(0.45, a)) * 180 / Math.PI);
+      }
+      camera.fov = f;
+    }
+    camera.updateProjectionMatrix();
+  }
+
   function resize() {
     const w = container.clientWidth || 640;
     const h = container.clientHeight || 360;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    applyCameraFov();
   }
 
   /* ============================================================
@@ -2179,7 +2347,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      ============================================================ */
   function init() {
     killsEl.textContent = "击杀: 0";
-    fovVal.textContent = camera.fov + "°";
+    fovVal.textContent = baseFovValue() + "°";
     sensVal.textContent = sensitivity.toFixed(1) + "x";
     spawnBots();
     G.round = 1; G.scoreT = 0; G.scoreCT = 0;
@@ -2189,10 +2357,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     initTouchDefaults();
     applyTouchLayout();
     updateTouchUI();
+    requestLandscape();
+    fitGameLayer();
     resize();
     resume();
+    fitGameLayer();
     if (window.ResizeObserver) new ResizeObserver(resize).observe(container);
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", () => { fitGameLayer(); resize(); });
+    window.addEventListener("orientationchange", () => {
+      setTimeout(() => { fitGameLayer(); resize(); }, 260);
+    });
+    if (vv) vv.addEventListener("resize", () => { fitGameLayer(); resize(); });
   }
 
   function pause() {
@@ -2234,6 +2409,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     touch: () => touchLayout,
     setTouch: (k, x, y) => { if (touchLayout[k]) { touchLayout[k].x = x; touchLayout[k].y = y; applyTouchLayout(); saveTouchLayout(); } },
     editTouch: enterTouchEdit,
+    fov: () => camera.fov,
+    fits: () => ({ w: container.clientWidth, h: container.clientHeight }),
     binds: () => binds,
     setBind: (a, k) => { binds[a] = k; saveBinds(); renderBinds(); }
   };
