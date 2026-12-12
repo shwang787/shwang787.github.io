@@ -309,6 +309,7 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
       <label><input type="checkbox" data-c="aimbot"><span>自瞄</span></label>
       <label><input type="checkbox" data-c="noSpread"><span>无随机弹道</span></label>
       <label><input type="checkbox" data-c="wallhack"><span>透视</span></label>
+      <label><input type="checkbox" data-c="throughWall"><span>穿墙子弹</span></label>
     </div>
   </div>
   <div class="hint" id="sh-hint">点击画面锁定鼠标 · 手机拖动屏幕瞄转 · B 买枪</div>
@@ -1245,7 +1246,8 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
   // 作弊（单机调试）开关：enabled 跟随站点 cheat 模式；其余由游戏内外挂面板切换
   const CHEATS = {
     enabled: false, silent: false, oneShot: false, speed: false,
-    fly: false, god: false, aimbot: false, noSpread: false, wallhack: false
+    fly: false, god: false, aimbot: false, noSpread: false, wallhack: false,
+    throughWall: false
   };
   try { CHEATS.enabled = localStorage.getItem("sh_cheat_mode") === "true"; } catch (e) {}
 
@@ -1263,7 +1265,7 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
   // 单位之间的水平推挤：玩家与 bot、bot 与 bot 不重叠；推开后仍需通过墙体/箱子碰撞校验
   function separateUnits() {
     const units = [];
-    if (player.alive) units.push(player);
+    if (player.alive && !(CHEATS.fly && player.flyActive)) units.push(player);
     bots.forEach((b) => { if (b.alive) units.push(b); });
     const minD = RADIUS * 2;
     for (let i = 0; i < units.length; i++) {
@@ -2176,19 +2178,19 @@ document.head.appendChild(rotateStyle);
     const dir = _v1.copy(camera.getWorldDirection(new THREE.Vector3()));
 
     // 先扫一遍最近敌人，供自瞄锁定
-    let aimBest = null;
+    let aimBot = null, aimDist = Infinity;
     for (const b of bots) {
       if (!b.alive || b.team === player.team) continue;
-      const p = b.pos;
-      const hMin = { x: p.x - 0.19, y: 1.58, z: p.z - 0.19 }, hMax = { x: p.x + 0.19, y: 1.96, z: p.z + 0.19 };
-      const t = rayBox(origin.x, origin.y, origin.z, dir.x, dir.y, dir.z, hMin, hMax);
-      if (t >= 0 && (!aimBest || t < aimBest.t)) aimBest = { bot: b, head: true, t };
+      const dd = b.pos.distanceTo(origin);
+      if (dd < aimDist) { aimDist = dd; aimBot = b; }
     }
 
-    // 自瞄作弊：把枪口对准锁定敌人头部
-    if (CHEATS.aimbot && aimBest) {
-      const p = aimBest.bot.pos;
-      dir.set(p.x - origin.x, 1.78 - origin.y, p.z - origin.z).normalize();
+    // 自瞄作弊：锁定最近敌人头部，并把玩家视角一起转过去
+    if (CHEATS.aimbot && aimBot) {
+      const p = aimBot.pos;
+      dir.set(p.x - origin.x, (p.y + 1.78) - origin.y, p.z - origin.z).normalize();
+      player.yaw = Math.atan2(dir.x, -dir.z);
+      player.pitch = Math.asin(Math.max(-1, Math.min(1, dir.y)));
     }
 
     // 弹道散布：静止小、移动放大、下蹲更稳、空中放大；开镜收束；无随机弹道作弊归零
@@ -2205,7 +2207,7 @@ document.head.appendChild(rotateStyle);
       dir.normalize();
     }
 
-    const hitWall = wallDistance(origin, dir, maxD);
+    const hitWall = CHEATS.throughWall ? maxD : wallDistance(origin, dir, maxD);
     let best = null, bestT = hitWall;
     for (const b of bots) {
       if (!b.alive || b.team === player.team) continue;
@@ -2325,7 +2327,7 @@ document.head.appendChild(rotateStyle);
     const now = performance.now();
     // 飞天作弊：双击跳跃进入 / 退出自由飞行
     if (CHEATS.fly) {
-      if (now - player.lastJumpT < 280) {
+      if (now - player.lastJumpT < 350) {
         player.flyActive = !player.flyActive;
         player.lastJumpT = 0;
         player.vel.y = 0;
