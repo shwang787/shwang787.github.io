@@ -130,10 +130,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 .sh-fps .btns button:active{background:rgba(245,179,1,.75);color:#111}
 .sh-fps .hint{position:absolute;left:50%;top:58%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(10,14,22,.7);border:1px solid rgba(255,255,255,.18);font-size:13px;letter-spacing:.5px;white-space:nowrap}
 .sh-fps .hint.hide{display:none}
-.sh-fps .cheat-panel{display:none;position:absolute;right:14px;top:64px;z-index:30}
+.sh-fps .cheat-panel{display:none;position:absolute;right:14px;top:64px;z-index:60;pointer-events:auto}
 html.cheat-active .sh-fps .cheat-panel{display:block}
-.sh-fps .cheat-panel>button{padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(30,18,20,.7);color:#ff8a8a;font-size:12px;font-weight:800;cursor:pointer}
-.sh-fps .cheat-list{display:none;flex-direction:column;gap:7px;margin-top:8px;padding:10px;border-radius:10px;background:rgba(12,16,24,.88);border:1px solid rgba(255,255,255,.15);min-width:128px}
+.sh-fps .cheat-panel>button{padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(30,18,20,.7);color:#ff8a8a;font-size:12px;font-weight:800;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.sh-fps .cheat-list{display:none;flex-direction:column;gap:7px;margin-top:8px;padding:10px;border-radius:10px;background:rgba(12,16,24,.88);border:1px solid rgba(255,255,255,.15);min-width:128px;pointer-events:auto}
 .sh-fps .cheat-list.open{display:flex}
 .sh-fps .cheat-list label{display:flex;align-items:center;gap:8px;font-size:13px;color:#eee;cursor:pointer}
 .sh-fps .cheat-list input{accent-color:#ff5252;width:15px;height:15px}
@@ -1894,7 +1894,9 @@ document.head.appendChild(rotateStyle);
     }
   });
 
+  const isUiTarget = (e) => !!(e.target && e.target.closest && e.target.closest("button, .cheat-list, .buy, input, select, a, #sh-touch-edit, .team-panels, .scoreboard, .radar"));
   document.addEventListener("mousedown", (e) => {
+    if (isUiTarget(e)) return;
     if (!player.alive) { cycleSpectate(e.button === 2 ? -1 : 1); return; }
     if (pointerLocked) {
       if (e.button === 0) { if (gunDef().auto) firing = true; else semiQueued = true; }
@@ -1906,6 +1908,7 @@ document.head.appendChild(rotateStyle);
     else if (e.button === 0) { if (gunDef().auto) firing = true; else semiQueued = true; }
   });
   document.addEventListener("mouseup", (e) => {
+    if (isUiTarget(e)) return;
     if (e.button === 0) firing = false;
     if (e.button === 2 && dragId !== null) {
       if (dragMoved < 8 && gunDef().zoom) toggleZoom();
@@ -2065,13 +2068,24 @@ document.head.appendChild(rotateStyle);
   buyCloseEl.addEventListener("click", (e) => { e.stopPropagation(); toggleBuy(false); });
 
   // 外挂面板（仅站点 cheat 模式下显示）
-  if (cheatBtn) cheatBtn.addEventListener("click", (e) => { e.stopPropagation(); cheatList.classList.toggle("open"); });
-  if (cheatList) cheatList.querySelectorAll("input[data-c]").forEach((cb) => {
-    cb.addEventListener("change", () => {
-      CHEATS[cb.dataset.c] = cb.checked;
-      if (cb.dataset.c === "wallhack") applyWallhack();
+  const toggleCheatPanel = (e) => {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (cheatList) cheatList.classList.toggle("open");
+  };
+  if (cheatBtn) {
+    cheatBtn.addEventListener("click", toggleCheatPanel);
+    cheatBtn.addEventListener("touchstart", toggleCheatPanel, { passive: false });
+  }
+  if (cheatList) {
+    cheatList.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: false });
+    cheatList.addEventListener("click", (e) => e.stopPropagation());
+    cheatList.querySelectorAll("input[data-c]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        CHEATS[cb.dataset.c] = cb.checked;
+        if (cb.dataset.c === "wallhack") applyWallhack();
+      });
     });
-  });
+  }
 
   // 设置面板
   sensSlider.addEventListener("input", (e) => {
