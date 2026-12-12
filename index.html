@@ -130,6 +130,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 .sh-fps .btns button:active{background:rgba(245,179,1,.75);color:#111}
 .sh-fps .hint{position:absolute;left:50%;top:58%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(10,14,22,.7);border:1px solid rgba(255,255,255,.18);font-size:13px;letter-spacing:.5px;white-space:nowrap}
 .sh-fps .hint.hide{display:none}
+.sh-fps .cheat-panel{display:none;position:absolute;right:14px;top:64px;z-index:30}
+html.cheat-active .sh-fps .cheat-panel{display:block}
+.sh-fps .cheat-panel>button{padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(30,18,20,.7);color:#ff8a8a;font-size:12px;font-weight:800;cursor:pointer}
+.sh-fps .cheat-list{display:none;flex-direction:column;gap:7px;margin-top:8px;padding:10px;border-radius:10px;background:rgba(12,16,24,.88);border:1px solid rgba(255,255,255,.15);min-width:128px}
+.sh-fps .cheat-list.open{display:flex}
+.sh-fps .cheat-list label{display:flex;align-items:center;gap:8px;font-size:13px;color:#eee;cursor:pointer}
+.sh-fps .cheat-list input{accent-color:#ff5252;width:15px;height:15px}
 .sh-fps .topbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:8px;background:rgba(8,12,20,.55);border:1px solid rgba(255,255,255,.12);font-size:20px;font-weight:900;letter-spacing:1px}
 .sh-fps .topbar .t{color:#ffc65c}
 .sh-fps .topbar .ct{color:#7fb6ff}
@@ -290,7 +297,20 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <div class="vig" id="sh-vig"></div>
   <div class="scoreboard" id="sh-scoreboard"></div>
   <div class="buy" id="sh-buy"><h4><span>购买装备</span><span style="display:flex;align-items:center;gap:10px"><b id="sh-buy-money">$800</b><i id="sh-buy-close" style="font-style:normal;cursor:pointer;opacity:.7;font-size:15px;pointer-events:auto">✕</i></span></h4><div class="grid" id="sh-buy-grid"></div><div class="tip">B 关闭 · 只在出生区与开局 20 秒内可购买</div></div>
-  <div class="btns"><button id="sh-buybtn">买</button><button id="sh-use">用</button><button id="sh-jump">跳</button><button id="sh-reload">换</button></div>
+  <div class="btns"><button id="sh-buybtn">买</button><button id="sh-use">用</button><button id="sh-jump">跳</button><button id="sh-crouch">蹲</button><button id="sh-reload">换</button></div>
+  <div class="cheat-panel" id="sh-cheat">
+    <button id="sh-cheat-btn">☰ 外挂</button>
+    <div class="cheat-list" id="sh-cheat-list">
+      <label><input type="checkbox" data-c="silent"><span>隐身</span></label>
+      <label><input type="checkbox" data-c="oneShot"><span>一击必杀</span></label>
+      <label><input type="checkbox" data-c="speed"><span>飞毛腿</span></label>
+      <label><input type="checkbox" data-c="fly"><span>飞天</span></label>
+      <label><input type="checkbox" data-c="god"><span>无敌</span></label>
+      <label><input type="checkbox" data-c="aimbot"><span>自瞄</span></label>
+      <label><input type="checkbox" data-c="noSpread"><span>无随机弹道</span></label>
+      <label><input type="checkbox" data-c="wallhack"><span>透视</span></label>
+    </div>
+  </div>
   <div class="hint" id="sh-hint">点击画面锁定鼠标 · 手机拖动屏幕瞄转 · B 买枪</div>
   `;
   container.appendChild(hud);
@@ -307,6 +327,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   const feedEl = hud.querySelector("#sh-feed");
   const vigEl = hud.querySelector("#sh-vig");
   const jumpBtn = hud.querySelector("#sh-jump");
+  const crouchBtn = hud.querySelector("#sh-crouch");
   const reloadBtn = hud.querySelector("#sh-reload");
   const useBtn = hud.querySelector("#sh-use");
   const buyBtnEl = hud.querySelector("#sh-buybtn");
@@ -325,6 +346,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   const sbEl = hud.querySelector("#sh-scoreboard");
   const fpsBoxEl = hud.querySelector("#sh-fps");
   const buyEl = hud.querySelector("#sh-buy");
+  const cheatBtn = hud.querySelector("#sh-cheat-btn");
+  const cheatList = hud.querySelector("#sh-cheat-list");
   const buyGridEl = hud.querySelector("#sh-buy-grid");
   const buyMoneyEl = hud.querySelector("#sh-buy-money");
   const buyCloseEl = hud.querySelector("#sh-buy-close");
@@ -421,11 +444,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      ============================================================ */
   const btnBuyEl = hud.querySelector("#sh-buybtn");
   const btnsWrap = hud.querySelector(".btns");
-  const TOUCH_KEYS = ["stick", "fire", "buy", "use", "jump", "reload"];
-  const TOUCH_LABEL = { stick: "摇杆", fire: "开火", buy: "买", use: "用", jump: "跳", reload: "换" };
+  const TOUCH_KEYS = ["stick", "fire", "buy", "use", "jump", "crouch", "reload"];
+  const TOUCH_LABEL = { stick: "摇杆", fire: "开火", buy: "买", use: "用", jump: "跳", crouch: "蹲", reload: "换" };
   const TOUCH_EL = {
     stick: joystickBase, fire: fireBtn,
-    buy: btnBuyEl, use: useBtn, jump: jumpBtn, reload: reloadBtn
+    buy: btnBuyEl, use: useBtn, jump: jumpBtn, crouch: crouchBtn, reload: reloadBtn
   };
   const TOUCH_DEFAULT = {
     stick: { x: 0.2, y: 0.8, s: 1 },
@@ -433,6 +456,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     buy: { x: 0.9, y: 0.55, s: 1 },
     use: { x: 0.9, y: 0.45, s: 1 },
     jump: { x: 0.9, y: 0.35, s: 1 },
+    crouch: { x: 0.78, y: 0.35, s: 1 },
     reload: { x: 0.9, y: 0.25, s: 1 }
   };
   let touchLayoutSaved = false;
@@ -1212,10 +1236,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     kills: 0, deaths: 0, money: 800,
     team: "CT",
     primary: null, secondary: "usp", kit: false,
-    hasBomb: false, zoom: false
+    hasBomb: false, zoom: false, moving: false
   };
   const EYE_STAND = 1.66, EYE_CROUCH = 1.16, RADIUS = 0.34;
   const SPEED = 5.4, WALK_SPEED = 3.2, CROUCH_SPEED = 2.2, GRAVITY = 21, JUMP_V = 6.1;
+
+  // 作弊（单机调试）开关：enabled 跟随站点 cheat 模式；其余由游戏内外挂面板切换
+  const CHEATS = {
+    enabled: false, silent: false, oneShot: false, speed: false,
+    fly: false, god: false, aimbot: false, noSpread: false, wallhack: false
+  };
+  try { CHEATS.enabled = localStorage.getItem("sh_cheat_mode") === "true"; } catch (e) {}
 
   function collide(nx, nz, y) {
     const r = RADIUS;
@@ -1291,12 +1322,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     scene.add(g);
     return {
       team, mesh: g, head, body,
-      pos: g.position, yaw: 0, hp: 100, alive: true,
+      pos: g.position, yaw: 0, hp: 100 + (Math.random() * 10 - 5), alive: true,
       fireCd: 0, burst: 0, thinkCd: 0, path: null, pathIdx: 0,
       obj: null, objSite: null, plantT: 0, defuseT: 0, hasBomb: false,
       engaged: false, aimT: 0,
       role: "entry", holdUntil: 0, rally: null, strafeT: 0, strafeDir: 1,
-      retreatUntil: 0, startDelay: 0, flank: false, aliveTeammates: 0
+      retreatUntil: 0, startDelay: 0, flank: false, aliveTeammates: 0,
+      mats: [skin, cloth, gun.material]
     };
   }
 
@@ -1314,6 +1346,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const p = CT_SPAWNS[i % CT_SPAWNS.length];
       bots.push(makeBot("CT", p[0], p[1]));
     }
+    applyWallhack();
   }
 
   /* ============================================================
@@ -1452,7 +1485,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     bots.forEach((b) => {
       const p = botSpawnFor(b.team, b.team === "T" ? ti++ : ci++);
       b.pos.set(worldX(p[0]), 0, worldZ(p[1]));
-      b.hp = 100; b.alive = true; b.mesh.visible = true;
+      b.hp = 100 + (Math.random() * 10 - 5); b.alive = true; b.mesh.visible = true;
       b.path = null; b.pathIdx = 0; b.fireCd = 1.2; b.burst = 0; b.thinkCd = Math.random() * 0.4;
       b.plantT = 0; b.defuseT = 0; b.hasBomb = false;
       b.objSite = null; b.obj = null; b.engaged = false; b.aimT = 0;
@@ -2025,10 +2058,20 @@ document.head.appendChild(rotateStyle);
     el.addEventListener("mouseleave", () => off());
   }
   holdBtn(jumpBtn, jump, () => {});
+  holdBtn(crouchBtn, () => { pressed[binds.crouch] = true; }, () => { pressed[binds.crouch] = false; });
   holdBtn(reloadBtn, () => reload(), () => {});
   holdBtn(useBtn, () => { using = true; }, () => { using = false; });
   holdBtn(buyBtnEl, () => toggleBuy(), () => {});
   buyCloseEl.addEventListener("click", (e) => { e.stopPropagation(); toggleBuy(false); });
+
+  // 外挂面板（仅站点 cheat 模式下显示）
+  if (cheatBtn) cheatBtn.addEventListener("click", (e) => { e.stopPropagation(); cheatList.classList.toggle("open"); });
+  if (cheatList) cheatList.querySelectorAll("input[data-c]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      CHEATS[cb.dataset.c] = cb.checked;
+      if (cb.dataset.c === "wallhack") applyWallhack();
+    });
+  });
 
   // 设置面板
   sensSlider.addEventListener("input", (e) => {
@@ -2109,17 +2152,41 @@ document.head.appendChild(rotateStyle);
     if (d.dmg >= 100) sfx.shotBig(); else sfx.shot();
     updateAmmoUI();
 
-    const spread = d.spread * (1 + GUN.recoil * 6) * (player.onGround ? 1 : 2.2) * (player.zoom ? 0.22 : 1);
-    const dir = _v1.copy(camera.getWorldDirection(new THREE.Vector3()));
-    dir.x += (Math.random() - 0.5) * spread * 2;
-    dir.y += (Math.random() - 0.5) * spread * 2;
-    dir.z += (Math.random() - 0.5) * spread * 2;
-    dir.normalize();
-
     const origin = camera.getWorldPosition(new THREE.Vector3());
     const maxD = 140;
-    const hitWall = wallDistance(origin, dir, maxD);
+    const dir = _v1.copy(camera.getWorldDirection(new THREE.Vector3()));
 
+    // 先扫一遍最近敌人，供自瞄锁定
+    let aimBest = null;
+    for (const b of bots) {
+      if (!b.alive || b.team === player.team) continue;
+      const p = b.pos;
+      const hMin = { x: p.x - 0.19, y: 1.58, z: p.z - 0.19 }, hMax = { x: p.x + 0.19, y: 1.96, z: p.z + 0.19 };
+      const t = rayBox(origin.x, origin.y, origin.z, dir.x, dir.y, dir.z, hMin, hMax);
+      if (t >= 0 && (!aimBest || t < aimBest.t)) aimBest = { bot: b, head: true, t };
+    }
+
+    // 自瞄作弊：把枪口对准锁定敌人头部
+    if (CHEATS.aimbot && aimBest) {
+      const p = aimBest.bot.pos;
+      dir.set(p.x - origin.x, 1.78 - origin.y, p.z - origin.z).normalize();
+    }
+
+    // 弹道散布：静止小、移动放大、下蹲更稳、空中放大；开镜收束；无随机弹道作弊归零
+    let spread = d.spread * (1 + GUN.recoil * 6);
+    spread *= player.onGround ? 1 : 2.2;
+    spread *= player.moving ? 1.7 : 1;
+    spread *= player.crouch ? 0.7 : 1;
+    spread *= player.zoom ? 0.22 : 1;
+    if (CHEATS.noSpread) spread = 0;
+    if (spread > 0) {
+      dir.x += (Math.random() - 0.5) * spread * 2;
+      dir.y += (Math.random() - 0.5) * spread * 2;
+      dir.z += (Math.random() - 0.5) * spread * 2;
+      dir.normalize();
+    }
+
+    const hitWall = wallDistance(origin, dir, maxD);
     let best = null, bestT = hitWall;
     for (const b of bots) {
       if (!b.alive || b.team === player.team) continue;
@@ -2138,7 +2205,8 @@ document.head.appendChild(rotateStyle);
     addTracer(new THREE.Vector3(0.16, -0.1, -0.4).applyMatrix4(camera.matrixWorld), end);
 
     if (best) {
-      const dmg = (best.head ? d.dmg * d.head : d.dmg) * (bestT > 40 ? 0.85 : 1);
+      let dmg = (best.head ? d.dmg * d.head : d.dmg) * (bestT > 40 ? 0.85 : 1);
+      if (CHEATS.oneShot) dmg = 999;
       damageBot(best.bot, dmg, best.head, true);
       burst(end.x, end.y, end.z);
       if (best.head) sfx.head(); else sfx.hit();
@@ -2175,6 +2243,7 @@ document.head.appendChild(rotateStyle);
 
   function damagePlayer(dmg) {
     if (!player.alive) return;
+    if (CHEATS.god) return;
     if (player.armor > 0) {
       const absorb = Math.min(player.armor, dmg * 0.5);
       player.armor -= absorb; dmg -= absorb * 0.5;
@@ -2314,9 +2383,21 @@ document.head.appendChild(rotateStyle);
   /* ============================================================
      14. Bot AI
      ============================================================ */
+  // 透视作弊：敌人模型穿墙可见并按队伍染色描边感
+  function applyWallhack() {
+    bots.forEach((b) => {
+      (b.mats || []).forEach((m) => {
+        m.depthTest = !CHEATS.wallhack;
+        m.needsUpdate = true;
+        if (CHEATS.wallhack) m.emissive = new THREE.Color(b.team === "T" ? 0x662200 : 0x003a66);
+        else m.emissive = new THREE.Color(0x0d0d0d);
+      });
+    });
+  }
+
   function nearestEnemy(b) {
     const cands = [];
-    if (player.alive && player.team !== b.team) cands.push({ kind: "player", x: player.pos.x, z: player.pos.z, y: player.pos.y + 1.5 });
+    if (!CHEATS.silent && player.alive && player.team !== b.team) cands.push({ kind: "player", x: player.pos.x, z: player.pos.z, y: player.pos.y + 1.5 });
     for (const o of bots) {
       if (o === b || !o.alive || o.team === b.team) continue;
       cands.push({ kind: "bot", x: o.pos.x, z: o.pos.z, y: o.pos.y + 1.3, ref: o });
@@ -2543,7 +2624,9 @@ document.head.appendChild(rotateStyle);
 
     player.crouch = isDown("crouch");
     const walking = isDown("walk");
-    const speed = player.crouch ? CROUCH_SPEED : (walking ? WALK_SPEED : SPEED);
+    let speed = player.crouch ? CROUCH_SPEED : (walking ? WALK_SPEED : SPEED);
+    if (CHEATS.speed) speed *= 1.6;
+    player.moving = mag > 0.05;
 
     const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
     const wishX = (str * cos - fwd * sin) * speed;
@@ -2554,11 +2637,20 @@ document.head.appendChild(rotateStyle);
     const nz = player.pos.z + wishZ * dt;
     if (!collide(player.pos.x, nz, player.pos.y)) player.pos.z = nz;
 
-    player.vel.y -= GRAVITY * dt;
-    player.pos.y += player.vel.y * dt;
     const pgh = groundHeight(player.pos.x, player.pos.z, player.pos.y);
-    if (player.pos.y <= pgh + 0.001) { player.pos.y = pgh; player.vel.y = 0; player.onGround = true; }
-    else { player.onGround = false; }
+    if (CHEATS.fly) {
+      // 飞天作弊：自由飞行，空格上升、下蹲键下降
+      const up = isDown("jump"), dn = player.crouch;
+      player.vel.y = (up ? 4.5 : 0) - (dn ? 4.5 : 0);
+      player.pos.y += player.vel.y * dt;
+      if (player.pos.y < pgh) { player.pos.y = pgh; player.vel.y = 0; }
+      player.onGround = false;
+    } else {
+      player.vel.y -= GRAVITY * dt;
+      player.pos.y += player.vel.y * dt;
+      if (player.pos.y <= pgh + 0.001) { player.pos.y = pgh; player.vel.y = 0; player.onGround = true; }
+      else { player.onGround = false; }
+    }
 
     if (mag > 0.05 && player.onGround) bobT += dt * 9;
     const bob = player.onGround ? Math.sin(bobT) * 0.018 * Math.min(1, mag) : 0;
@@ -2579,8 +2671,15 @@ document.head.appendChild(rotateStyle);
     if (firing) shoot();
 
     const r = GUN.recoil;
-    gunRig.position.set(-r * 0.35, GUN.kick * 0.006 + r * 0.15, Math.min(r, 0.09) * 1.1);
-    gunRig.rotation.set(-r * 1.4, r * 0.8, 0);
+    // 换弹动作：按进度先下沉侧倾、后回位（战术换弹姿态）
+    let reloadT = 0;
+    if (GUN.reloading) {
+      const rd = gunDef().reload || 2.4;
+      reloadT = Math.min(1, Math.max(0, 1 - (GUN.reloadEnd - now) / rd));
+    }
+    const rp = Math.sin(reloadT * Math.PI);
+    gunRig.position.set(-r * 0.35 - rp * 0.04, GUN.kick * 0.006 + r * 0.15 - rp * 0.09, Math.min(r, 0.09) * 1.1 + rp * 0.12);
+    gunRig.rotation.set(-r * 1.4 - rp * 0.15, r * 0.8, rp * 0.45);
     flash.visible = GUN.kick > 0.55;
     flash.material.rotation = Math.random() * 6.28;
 
