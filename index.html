@@ -790,9 +790,9 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xb9cddb);
-  scene.fog = new THREE.Fog(0xc3d2dd, 48, 110);
+  scene.fog = new THREE.Fog(0xc3d2dd, 70, 260);
 
-  const camera = new THREE.PerspectiveCamera(74, 1, 0.05, 300);
+  const camera = new THREE.PerspectiveCamera(74, 1, 0.05, 600);
   camera.rotation.order = "YXZ";
 
   scene.add(new THREE.HemisphereLight(0xdfe9f2, 0xb09b72, 0.95));
@@ -1968,16 +1968,18 @@ document.head.appendChild(rotateStyle);
       else if (k === "ArrowLeft" || k === "a") cycleSpectate(-1);
       return;
     }
-    if (k === binds.reload) reload();
-    else if (k === binds.primary) switchWeapon(1);
-    else if (k === binds.secondary) switchWeapon(2);
-    else if (k === binds.buy) toggleBuy();
-    else if (k === binds.score) { e.preventDefault(); toggleScoreboard(true); }
-    else if (k === binds.jump) jump();
-    else if (k === "Escape") {
-      if (!settingsPanel.classList.contains("hidden")) exitToSite();
-      else if (!buyEl.classList.contains("show")) { settingsPanel.classList.remove("hidden"); pause(); }
-      else toggleBuy(false);
+    if (!e.repeat) {
+      if (k === binds.reload) reload();
+      else if (k === binds.primary) switchWeapon(1);
+      else if (k === binds.secondary) switchWeapon(2);
+      else if (k === binds.buy) toggleBuy();
+      else if (k === binds.score) { e.preventDefault(); toggleScoreboard(true); }
+      else if (k === binds.jump) jump();
+      else if (k === "Escape") {
+        if (!settingsPanel.classList.contains("hidden")) exitToSite();
+        else if (!buyEl.classList.contains("show")) { settingsPanel.classList.remove("hidden"); pause(); }
+        else toggleBuy(false);
+      }
     }
   });
   window.addEventListener("keyup", (e) => {
@@ -2664,15 +2666,16 @@ document.head.appendChild(rotateStyle);
     const wishZ = (-str * sin - fwd * cos) * speed;
 
     const nx = player.pos.x + wishX * dt;
-    if (!collide(nx, player.pos.z, player.pos.y)) player.pos.x = nx;
+    const flying = CHEATS.fly && player.flyActive;
+    if (flying || !collide(nx, player.pos.z, player.pos.y)) player.pos.x = nx;
     const nz = player.pos.z + wishZ * dt;
-    if (!collide(player.pos.x, nz, player.pos.y)) player.pos.z = nz;
+    if (flying || !collide(player.pos.x, nz, player.pos.y)) player.pos.z = nz;
 
     const pgh = groundHeight(player.pos.x, player.pos.z, player.pos.y);
     if (CHEATS.fly && player.flyActive) {
-      // 飞行：自由悬浮，空格上升、下蹲键下降
+      // 飞行：自由悬浮，空格上升、下蹲键下降；高度不设上限，仅防止穿入地下
       const up = isDown("jump"), dn = player.crouch;
-      player.vel.y = (up ? 4.5 : 0) - (dn ? 4.5 : 0);
+      player.vel.y = (up ? 6.0 : 0) - (dn ? 6.0 : 0);
       player.pos.y += player.vel.y * dt;
       if (player.pos.y < pgh) { player.pos.y = pgh; player.vel.y = 0; }
       player.onGround = false;
