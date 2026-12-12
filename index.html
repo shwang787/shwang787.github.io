@@ -7,11 +7,28 @@
 .slot.dead{background:rgba(40,44,52,.7);color:#7a828e;text-decoration:line-through;border-color:rgba(255,255,255,.08);}
 .slot.me{outline:2px solid #ffd166;outline-offset:1px;}
 .slot.bomb::after{content:"C4";position:absolute;bottom:-7px;right:-4px;font-size:8px;font-weight:900;color:#111;background:#ffd166;border-radius:4px;padding:0 3px;line-height:11px;}
-.team-count{font-size:11px;color:#fff;opacity:.85;min-width:34px;text-align:center;}.crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;pointer-events:none;}.crosshair::before,.crosshair::after{content:'';position:absolute;background:#00ff00;box-shadow:0 0 4px #000;}.crosshair::before{top:9px;left:0;width:20px;height:2px;}.crosshair::after{top:0;left:9px;width:2px;height:20px;}.shooter-setting-btn{pointer-events:auto;position:absolute;top:20px;right:20px;width:44px;height:44px;background:rgba(255,255,255,0.2);border-radius:50%;display:grid;place-items:center;color:#fff;border:none;cursor:pointer;backdrop-filter:blur(5px);transition:transform 0.2s;}.shooter-setting-btn:hover{transform:rotate(45deg) scale(1.1);background:rgba(255,255,255,0.4);}.shooter-settings-panel{position:absolute;inset:0;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;pointer-events:auto;backdrop-filter:blur(8px);}.shooter-settings-panel.hidden{display:none;}.shooter-settings-panel h3{color:#fff;margin-bottom:20px;font-size:24px;}.setting-row{width:80%;max-width:400px;margin-bottom:20px;color:#fff;}.setting-row label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;}.quality-seg{display:flex;gap:8px}.quality-seg button{flex:1;padding:9px 0;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.quality-seg button.active{background:linear-gradient(135deg,#FFD34D,#F5B301);color:#111;border-color:transparent}.setting-row input{width:100%;}.rect-btn{width:80%;max-width:400px;padding:15px;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:15px;border:none;cursor:pointer;transition:all 0.2s;}.rect-btn.primary{background:var(--brand);color:var(--ink);}.rect-btn.danger{background:#ff4757;color:#fff;}.rect-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,0,0,0.4);}.fire-btn{position:absolute;right:30px;bottom:30px;width:80px;height:80px;background:rgba(255,71,87,0.4);border:2px solid rgba(255,71,87,0.8);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;box-shadow:0 0 20px rgba(255,71,87,0.5);backdrop-filter:blur(4px);transition:transform 0.1s;}.fire-btn:active{transform:scale(0.9);background:rgba(255,71,87,0.8);}.bullet-icon{width:16px;height:36px;background:linear-gradient(to right,#ccc 0%,#fff 50%,#999 100%);border-radius:8px 8px 2px 2px;box-shadow:0 0 10px rgba(255,255,255,0.8);position:relative;}.bullet-icon::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:8px;background:#d4af37;border-radius:0 0 2px 2px;}.shooter-overlay{position:absolute;inset:0;background:rgba(18,22,31,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;backdrop-filter:blur(8px);pointer-events:auto;}.shooter-overlay.hidden{display:none;}.shooter-overlay h3{font-size:40px;color:var(--brand-light);margin-bottom:10px;font-weight:900;text-shadow:0 0 30px rgba(245,179,1,.8);}.shooter-overlay p{color:#fff;margin-bottom:24px;font-size:18px;}.shooter-overlay .countdown{font-size:48px;color:#ff4757;font-weight:900;margin-top:20px;}
+.team-count{font-size:11px;color:#fff;opacity:.85;min-width:34px;text-align:center;}.crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;pointer-events:none;}.crosshair::before,.crosshair::after{content:'';position:absolute;background:#00ff00;box-shadow:0 0 4px #000;}.crosshair::before{top:9px;left:0;width:20px;height:2px;}.crosshair::after{top:0;left:9px;width:2px;height:20px;}.shooter-setting-btn{pointer-events:auto;position:absolute;top:20px;right:20px;width:44px;height:44px;background:rgba(255,255,255,0.2);border-radius:50%;display:grid;place-items:center;color:#fff;border:none;cursor:pointer;backdrop-filter:blur(5px);transition:transform 0.2s;}.shooter-setting-btn:hover{transform:rotate(45deg) scale(1.1);background:rgba(255,255,255,0.4);}.shooter-settings-panel{position:absolute;inset:0;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;pointer-events:auto;backdrop-filter:blur(8px);}.shooter-settings-panel.hidden{display:none;}.shooter-settings-panel h3{color:#fff;margin-bottom:20px;font-size:24px;}.setting-row{width:80%;max-width:400px;margin-bottom:20px;color:#fff;}.setting-row label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;}.quality-seg{display:flex;gap:8px}.quality-seg button{flex:1;padding:9px 0;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.quality-seg button.active{background:linear-gradient(135deg,#FFD34D,#F5B301);color:#111;border-color:transparent}.setting-row input{width:100%;}.rect-btn{width:80%;max-width:400px;padding:15px;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:15px;border:none;cursor:pointer;transition:all 0.2s;}.rect-btn.primary{background:var(--brand);color:var(--ink);}.rect-btn.danger{background:#ff4757;color:#fff;}.rect-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,0,0,0.4);}.fire-btn{position:absolute;right:30px;bottom:30px;width:80px;height:80px;background:rgba(255,71,87,0.4);border:2px solid rgba(255,71,87,0.8);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;box-shadow:0 0 20px rgba(255,71,87,0.5);backdrop-filter:blur(4px);transition:transform 0.1s;}.fire-btn:active{transform:scale(0.9);background:rgba(255,71,87,0.8);}.aim-btn{position:absolute;right:124px;bottom:40px;width:56px;height:56px;background:rgba(255,255,255,0.18);border:2px solid rgba(255,255,255,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;font-weight:800;pointer-events:auto;touch-action:none;z-index:22;backdrop-filter:blur(4px);user-select:none;-webkit-user-select:none;}.aim-btn:active{transform:scale(0.9);background:rgba(245,179,1,0.7);}.aim-btn.on{background:rgba(245,179,1,0.9);color:#111;border-color:#f5b301;}.aim-btn.hide{display:none;}.bullet-icon{width:16px;height:36px;background:linear-gradient(to right,#ccc 0%,#fff 50%,#999 100%);border-radius:8px 8px 2px 2px;box-shadow:0 0 10px rgba(255,255,255,0.8);position:relative;}.bullet-icon::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:8px;background:#d4af37;border-radius:0 0 2px 2px;}.shooter-overlay{position:absolute;inset:0;background:rgba(18,22,31,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;backdrop-filter:blur(8px);pointer-events:auto;}.shooter-overlay.hidden{display:none;}.shooter-overlay h3{font-size:40px;color:var(--brand-light);margin-bottom:10px;font-weight:900;text-shadow:0 0 30px rgba(245,179,1,.8);}.shooter-overlay p{color:#fff;margin-bottom:24px;font-size:18px;}.shooter-overlay .countdown{font-size:48px;color:#ff4757;font-weight:900;margin-top:20px;}
 .shooter-overlay .overlay-actions{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:14px;width:100%;}
 .shooter-overlay .overlay-actions .rect-btn{width:min(80%,320px);margin-bottom:0;}
 .shooter-settings-panel .rect-btn,.shooter-overlay .rect-btn{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:40;}
-.shooter-settings-panel{pointer-events:auto;}.mobile-controls{display:block;position:absolute;inset:0;pointer-events:none;z-index:5;}.joystick-base{position:absolute;left:30px;bottom:30px;width:100px;height:100px;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.3);border-radius:50%;pointer-events:auto;touch-action:none;box-shadow:0 0 20px rgba(0,0,0,0.5);}.joystick-stick{position:absolute;left:50%;top:50%;width:50px;height:50px;margin-left:-25px;margin-top:-25px;background:rgba(245,179,1,0.85);border-radius:50%;box-shadow:0 4px 15px rgba(0,0,0,0.6);transition:transform 0.1s;}.toast-msg{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);background:linear-gradient(135deg,#ff4757,#ff6b81);color:#fff;padding:12px 24px;border-radius:999px;font-size:15px;font-weight:800;box-shadow:0 10px 30px rgba(255,71,87,0.4);z-index:99999;opacity:0;pointer-events:none;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);}.toast-msg.show{opacity:1;transform:translateX(-50%) translateY(0);}</style></head><body><div class="toast-msg" id="toast">您已开启作弊功能</div><div class="app no-transition" id="app"><div class="view view-home" id="viewHome"><div class="ticker" aria-hidden="true"><div class="ticker-track"><span>双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp; 双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp;</span><span>双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp; 双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp;</span></div></div><header class="site-header glass" id="header"><div class="container nav"><a href="#top" class="brand" id="cheat-trigger"><span class="brand-mark" data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></span><span id="brand-name">双黄集团<small>SHUANGHUANG GROUP</small></span></a><nav class="nav-links" id="navLinks"><a href="#top">首页</a><a href="#about">关于我们</a><a href="#team">创始人</a><a href="#blog">最新动态</a><a href="#resources">资源导航</a><a href="#contact">联系我们</a></nav><div class="nav-actions"><a href="#contact" class="nav-cta">立即联系</a><button class="cheat-toggle-btn" id="close-cheat-btn">关闭作弊</button><button class="icon-btn" id="open-game-btn" title="游戏中心" aria-label="打开游戏中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-1h.01M18 10h.01M17 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4z"/></svg></button><a href="#settings" class="icon-btn" title="外观设置" aria-label="打开外观设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></a><button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header><section class="hero" id="top"><div class="container hero-inner"><div class="hero-badge"><i></i> 双黄集团 · 官方门户网站</div><h1>双黄网<br />让每一次点击<em>都有价值</em></h1><p>双黄集团官方网页——我们精选优质互联网平台，涵盖编程学习、休闲娱乐、效率工具与开源社区，为学习、创作与娱乐提供一站式入口。</p><div class="hero-actions"><a href="#resources" class="btn btn-primary">浏览资源导航<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://shequ.codemao.cn/" target="_blank" rel="noopener" class="btn btn-studio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4a1 1 0 0 1 1-1h9l-1.6 4.2L14 11.4H5"/><path d="M4 21h16"/></svg>双黄工作室</a><a href="#contact" class="btn btn-ghost">联系我们</a></div><div style="margin-bottom: 40px;"><a href="https://shequ.codemao.cn/mobile/work?workid=238370086" target="_blank" rel="noopener" class="btn btn-game"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-1h.01M18 10h.01M17 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4z"/></svg>立即游玩《四边洲行动：3》</a><p style="margin-top: 12px; font-size: 13px; color: rgba(255,255,255,.45); letter-spacing: .5px;">「一代硬核，战术为王。在四边洲的战场上，每一次移动与射击都是对策略的考验。」</p></div><p class="hero-hint">我们的官方工作室主页位于编程猫社区 ——<a href="https://shequ.codemao.cn/" target="_blank" rel="noopener">立即前往双黄工作室</a></p><div class="hero-stats"><div><strong>4</strong><span>精选合作平台</span></div><div><strong>24h</strong><span>在线响应</span></div><div><strong>100%</strong><span>免费开放使用</span></div></div></div></section><section class="section" id="about"><div class="container"><div class="section-head reveal"><span class="section-tag">About Us</span><h2>关于双黄工作室</h2><p>双黄工作室是一个专注在 2D 引擎上制作 3D 游戏的工作室，成立于 2023 年。<span id="studioTenure">3 年间，我们</span>不断发掘引擎潜力，用有限的技术框架承载无限的创意表达。</p></div><div class="features"><div class="feature reveal"><div class="feature-icon">🎮</div><h3>2D 引擎深耕</h3><p>长期扎根 2D 引擎生态，深入理解其渲染机制与逻辑组织方式。</p></div><div class="feature reveal"><div class="feature-icon">🧊</div><h3>3D 游戏探索</h3><p>在 2D 引擎上实现三维视觉与玩法，把平面框架变成立体舞台。</p></div><div class="feature reveal"><div class="feature-icon">🛠️</div><h3>持续发掘潜力</h3><p>自成立以来不断研究引擎特性，把技术限制转化为创作灵感。</p></div></div><div class="origin-story reveal"><p>三年级那年，两个同姓黄的小男孩在纸上写写画画，其中一人画下了一枚印章：五颗五角星、两个交叉的 H，以及「双黄有限公司」几个字。那一刻，双黄的种子就此埋下。</p><p>如今我们已经初一，去往了不同的中学。那枚繁琐的印章，化作了由 <strong>S</strong> 与 <strong>H</strong> 正负形构成的极简现代 Logo，公司也升级成了“双黄集团”。</p><p>时隔一年再次维护这个网站，不仅是因为双黄已经走过了四个年头，更是因为——它是维系我们友谊的纽带。我想让我们的友谊，在这个赛博世界里一直进行下去。</p><p style="text-align: right; font-weight: 700; color: #B8860B; margin-top: 8px;">👉 点击上方任何 Logo，可以随时唤醒那段最初的记忆。</p></div></div></section><section class="section team-section" id="team"><div class="container"><div class="section-head reveal"><span class="section-tag">Core Team</span><h2>创始人名单</h2><p>双黄工作室的核心成员，带领团队不断探索引擎边界。</p></div><div class="team-grid"><div class="team-card reveal"><div class="team-avatar">🚀</div><div class="team-info"><h3>乘风changefun</h3><span class="team-role">主创始人</span><p>联系方式：1593661551</p></div></div><div class="team-card reveal"><div class="team-avatar">🦅</div><div class="team-info"><h3>桦落winnerbest</h3><span class="team-role">联合创始人</span><p>联系方式：63101473</p></div></div></div></div></section><section class="section blog-section" id="blog"><div class="container"><div class="section-head reveal"><span class="section-tag">DevLog</span><h2>最新动态</h2><p>记录双黄工作室的开发进度、版本更新与幕后故事。</p></div><div class="blog-list"><article class="blog-item reveal"><div class="blog-date">2026.11</div><div class="blog-content"><h3>双黄网官网 V2.0 正式上线，全站拥抱液态玻璃</h3><p>经过数天的打磨，全新官网终于与大家见面。这次我们引入了类似 iOS 的实时液态玻璃滤镜，并加入了外观设置面板，你可以自由调节透明度！</p><span class="blog-tag">官网动态</span></div></article><article class="blog-item reveal"><div class="blog-date">2025.1</div><div class="blog-content"><h3>《四边洲行动：3》重磅更新：新增僵尸逃跑模式</h3><p>我们为四边洲行动注入了全新的玩法！在原有的硬核射击基础上，加入了紧张刺激的僵尸逃跑模式。优化了寻路算法，僵尸潮将更加智能。</p><span class="blog-tag">版本更新</span></div></article></div></div></section><section class="section links-section" id="resources"><div class="container"><div class="section-head reveal"><span class="section-tag">Resources</span><h2>资源导航</h2><p>点击下方卡片，直达双黄网精选的优质平台。</p></div><div class="cards"><a class="card card-game reveal" href="https://shequ.codemao.cn/mobile/work?workid=238370086" target="_blank" rel="noopener"><span class="card-badge">工作室力作</span><div class="card-top"><span class="card-icon">🎯</span><div><h3>四边洲行动：3</h3><span class="site">一代硬核战术游戏</span></div></div><p>涵盖射击、僵尸逃跑、攻防与剧情四大模式，在 2D 引擎上呈现紧张刺激的战术对抗，用有限的框架承载硬核的玩法表达。</p><span class="card-go">开始战斗<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://shequ.codemao.cn/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">🐱</span><div><h3>编程猫社区</h3><span class="site">shequ.codemao.cn</span></div></div><p>面向青少年的图形化编程学习社区，作品分享、创作交流与灵感碰撞。</p><span class="card-go">前往社区<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://poki.com/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">🎮</span><div><h3>Poki 小游戏社区</h3><span class="site">poki.com</span></div></div><p>无需下载、打开即玩的海量免费在线小游戏合集，随时随地轻松一刻。</p><span class="card-go">开始游戏<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://draw.io/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">📊</span><div><h3>流程图工具</h3><span class="site">draw.io</span></div></div><p>专业级在线流程图、思维导图与架构图绘制工具，本地保存、即开即用。</p><span class="card-go">打开工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://github.com/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">🐙</span><div><h3>GitHub 社区</h3><span class="site">github.com</span></div></div><p>全球最大的开源代码托管平台，汇聚开发者、项目与前沿技术实践。</p><span class="card-go">进入社区<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section><section class="contact-section" id="contact"><div class="container"><div class="contact-box reveal"><div class="contact-text"><h2>有合作意向或使用建议？<br />欢迎随时联系双黄集团</h2><p>添加官方 QQ，我们的工作人员将尽快回复您的问题。</p></div><div class="contact-actions"><div class="qq-card"><div><span class="label">官方 QQ</span><span class="value" id="qqValue">3527768104</span></div><button class="copy-btn" id="copyBtn" type="button">复制号码</button></div><a class="btn btn-primary" href="tencent://message/?uin=3527768104" target="_blank" rel="noopener">发起 QQ 对话</a></div></div></div></section><footer class="site-footer"><div class="container"><div class="footer-top"><a href="#top" class="brand"><span class="brand-mark" data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></span><span>双黄集团<small>SHUANGHUANG GROUP</small></span></a><nav class="footer-links"><a href="#top">首页</a><a href="#about">关于我们</a><a href="#team">创始人</a><a href="#blog">最新动态</a><a href="#resources">资源导航</a><a href="#contact">联系我们</a></nav></div><div class="footer-bottom"><span>© <span id="year">2025</span> 双黄集团 · 双黄网 版权所有</span><span>官方 QQ：3527768104</span></div></div></footer></div><div class="view view-settings" id="viewSettings"><header class="topbar glass"><a href="#" class="back-btn" aria-label="返回首页" id="backBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>外观设置</h1><span class="mark" data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></span></header><main class="wrap"><section class="preview" aria-label="液态玻璃预览"><div class="scene" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid-lines"></span></div><div class="preview-bar glass"><span class="pb-brand"><i data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></i>双黄集团</span><span class="pb-links">首页 · 资源 · 联系</span><span class="pb-cta">立即联系</span></div><p class="preview-cap">顶部栏液态玻璃 · 实时预览</p></section><section class="panel"><div class="panel-head"><h2>液态玻璃透明度</h2><output id="alphaOut" for="alphaRange">55%</output></div><p class="panel-sub">拖动滑块调整透明度（0% 为全透明，100% 为实色）。</p><input id="alphaRange" class="range" type="range" min="0" max="100" step="1" value="55" aria-label="液态玻璃透明度" /><div class="range-scale"><span>0% (全透)</span><span>50% (半透)</span><span>100% (实色)</span></div><div class="presets"><button type="button" data-alpha="0">全透</button><button type="button" data-alpha="0.25">清透</button><button type="button" data-alpha="0.55" class="active">标准</button><button type="button" data-alpha="0.85">浓郁</button><button type="button" class="ghost" id="resetBtn">恢复默认</button></div><p class="hint">返回首页即可看到新的顶部栏效果，设置会保存在本机浏览器中。</p></section><a href="#" class="back-link" id="backLink2">← 返回首页</a></main></div></div><div class="game-modal-overlay" id="game-modal-overlay"><div class="game-modal"><button class="close-game-btn" id="close-game-btn" aria-label="关闭游戏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="game-tabs"><button class="game-tab active" data-target="panel-2048">2048</button><button class="game-tab" data-target="panel-shooter">枪战突围 (3D全屏)</button></div><div class="game-content-panel active" id="panel-2048"><div class="game-header"><div class="game-score-box"><span>SCORE</span><span id="game-score">0</span></div><button class="game-btn" id="new-game">重新开始</button></div><div class="game-board-container" id="game-board"><div class="game-grid-bg" id="grid-bg"></div><div class="tile-container" id="tile-container"></div><div class="game-overlay" id="game-overlay"><h3 id="overlay-title">游戏结束</h3><p>你最终得分是 <span id="final-score">0</span></p><button class="game-btn" onclick="document.getElementById('new-game').click()">再来一局</button></div></div></div><div class="game-content-panel" id="panel-shooter"><div class="shooter-container"><canvas id="shooter-canvas"></canvas><div class="crosshair"></div><button class="shooter-setting-btn" id="shooter-setting-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></button><div class="shooter-settings-panel hidden" id="shooter-settings"><h3>游戏设置</h3><div class="setting-row"><label><span>鼠标/滑动灵敏度</span><span id="sens-val">1.0x</span></label><input type="range" id="sens-slider" min="0.2" max="3" step="0.1" value="1"></div><div class="setting-row"><label><span>视野 (FOV)</span><span id="fov-val">66°</span></label><input type="range" id="fov-slider" min="60" max="100" step="1" value="66"></div><div class="setting-row"><label><span>画质</span><span id="quality-val">中</span></label><div class="quality-seg" id="quality-seg"><button type="button" data-q="low">低</button><button type="button" data-q="medium">中</button><button type="button" data-q="high">高</button></div></div><button class="rect-btn primary" id="close-settings-btn">返回游戏</button><button class="rect-btn danger" id="quit-game-btn">退出对局</button></div><div class="fire-btn" id="fire-btn"><div class="bullet-icon"></div></div><div class="mobile-controls"><div class="joystick-base" id="joystick-base"><div class="joystick-stick" id="joystick-stick"></div></div></div><div class="shooter-ui"><div class="shooter-top-ui"><div><div class="shooter-score" id="shooter-kills">击杀: 0</div><div class="shooter-hp-bar"><div class="shooter-hp-fill" id="shooter-hp"></div></div></div><div class="shooter-team-scores"><span class="t-score">T <span id="score-t">0</span></span><span>-</span><span class="ct-score"><span id="score-ct">0</span> CT</span></div><div class="team-panels"><div class="team-row" id="team-t"></div><div class="team-row" id="team-ct"></div></div></div></div><div class="shooter-overlay hidden" id="shooter-overlay"><h3 id="shooter-over-title">反恐精英胜利</h3><p id="shooter-over-desc">比分: 5 - 3</p><div class="countdown" id="shooter-countdown">3</div><div class="overlay-actions"><button class="rect-btn primary" id="overlay-retry-btn" type="button">再来一局</button><button class="rect-btn danger" id="overlay-exit-btn" type="button">返回官网</button></div></div></div></div></div></div><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
+.shooter-settings-panel{pointer-events:auto;}.mobile-controls{display:block;position:absolute;inset:0;pointer-events:none;z-index:5;}.joystick-base{position:absolute;left:30px;bottom:30px;width:100px;height:100px;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.3);border-radius:50%;pointer-events:auto;touch-action:none;box-shadow:0 0 20px rgba(0,0,0,0.5);}.joystick-stick{position:absolute;left:50%;top:50%;width:50px;height:50px;margin-left:-25px;margin-top:-25px;background:rgba(245,179,1,0.85);border-radius:50%;box-shadow:0 4px 15px rgba(0,0,0,0.6);transition:transform 0.1s;}.toast-msg{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);background:linear-gradient(135deg,#ff4757,#ff6b81);color:#fff;padding:12px 24px;border-radius:999px;font-size:15px;font-weight:800;box-shadow:0 10px 30px rgba(255,71,87,0.4);z-index:99999;opacity:0;pointer-events:none;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);}.toast-msg.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.loadout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+.loadout-cell{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;pointer-events:auto;transition:background .2s;}
+.loadout-cell:hover{background:rgba(255,255,255,.16);}
+.loadout-cell .cat{font-size:12px;color:#ffd34d;font-weight:700;letter-spacing:1px;}
+.loadout-cell .wname{font-size:13px;color:#fff;font-weight:700;text-align:center;}
+.loadout-cell .wmeta{font-size:11px;color:rgba(255,255,255,.6);}
+.wsil{width:100%;height:46px;display:grid;place-items:center;}
+.wsil svg{width:100%;height:100%;}
+.weapon-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.wl-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;pointer-events:auto;cursor:pointer;}
+.wl-item.no{opacity:.4;cursor:default;}
+.wl-item .wsil{width:64px;height:34px;flex:none;}
+.wl-item .info{flex:1;}
+.wl-item .info b{display:block;color:#fff;font-size:13px;}
+.wl-item .info span{font-size:11px;color:rgba(255,255,255,.6);}
+.wl-item .price{color:#ffd34d;font-weight:800;font-size:13px;}
+.wl-back{margin-top:8px;pointer-events:auto;}</style></head><body><div class="toast-msg" id="toast">您已开启作弊功能</div><div class="app no-transition" id="app"><div class="view view-home" id="viewHome"><div class="ticker" aria-hidden="true"><div class="ticker-track"><span>双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp; 双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp;</span><span>双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp; 双黄网 &nbsp;·&nbsp; 双黄集团官方门户 &nbsp;·&nbsp; 精选优质平台 &nbsp;·&nbsp; 一站式直达 &nbsp;·&nbsp; 用心服务每一位用户 &nbsp;·&nbsp;</span></div></div><header class="site-header glass" id="header"><div class="container nav"><a href="#top" class="brand" id="cheat-trigger"><span class="brand-mark" data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></span><span id="brand-name">双黄集团<small>SHUANGHUANG GROUP</small></span></a><nav class="nav-links" id="navLinks"><a href="#top">首页</a><a href="#about">关于我们</a><a href="#team">创始人</a><a href="#blog">最新动态</a><a href="#resources">资源导航</a><a href="#contact">联系我们</a></nav><div class="nav-actions"><a href="#contact" class="nav-cta">立即联系</a><button class="cheat-toggle-btn" id="close-cheat-btn">关闭作弊</button><button class="icon-btn" id="open-game-btn" title="游戏中心" aria-label="打开游戏中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-1h.01M18 10h.01M17 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4z"/></svg></button><a href="#settings" class="icon-btn" title="外观设置" aria-label="打开外观设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></a><button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header><section class="hero" id="top"><div class="container hero-inner"><div class="hero-badge"><i></i> 双黄集团 · 官方门户网站</div><h1>双黄网<br />让每一次点击<em>都有价值</em></h1><p>双黄集团官方网页——我们精选优质互联网平台，涵盖编程学习、休闲娱乐、效率工具与开源社区，为学习、创作与娱乐提供一站式入口。</p><div class="hero-actions"><a href="#resources" class="btn btn-primary">浏览资源导航<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://shequ.codemao.cn/" target="_blank" rel="noopener" class="btn btn-studio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4a1 1 0 0 1 1-1h9l-1.6 4.2L14 11.4H5"/><path d="M4 21h16"/></svg>双黄工作室</a><a href="#contact" class="btn btn-ghost">联系我们</a></div><div style="margin-bottom: 40px;"><a href="https://shequ.codemao.cn/mobile/work?workid=238370086" target="_blank" rel="noopener" class="btn btn-game"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-1h.01M18 10h.01M17 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4z"/></svg>立即游玩《四边洲行动：3》</a><p style="margin-top: 12px; font-size: 13px; color: rgba(255,255,255,.45); letter-spacing: .5px;">「一代硬核，战术为王。在四边洲的战场上，每一次移动与射击都是对策略的考验。」</p></div><p class="hero-hint">我们的官方工作室主页位于编程猫社区 ——<a href="https://shequ.codemao.cn/" target="_blank" rel="noopener">立即前往双黄工作室</a></p><div class="hero-stats"><div><strong>4</strong><span>精选合作平台</span></div><div><strong>24h</strong><span>在线响应</span></div><div><strong>100%</strong><span>免费开放使用</span></div></div></div></section><section class="section" id="about"><div class="container"><div class="section-head reveal"><span class="section-tag">About Us</span><h2>关于双黄工作室</h2><p>双黄工作室是一个专注在 2D 引擎上制作 3D 游戏的工作室，成立于 2023 年。<span id="studioTenure">3 年间，我们</span>不断发掘引擎潜力，用有限的技术框架承载无限的创意表达。</p></div><div class="features"><div class="feature reveal"><div class="feature-icon">🎮</div><h3>2D 引擎深耕</h3><p>长期扎根 2D 引擎生态，深入理解其渲染机制与逻辑组织方式。</p></div><div class="feature reveal"><div class="feature-icon">🧊</div><h3>3D 游戏探索</h3><p>在 2D 引擎上实现三维视觉与玩法，把平面框架变成立体舞台。</p></div><div class="feature reveal"><div class="feature-icon">🛠️</div><h3>持续发掘潜力</h3><p>自成立以来不断研究引擎特性，把技术限制转化为创作灵感。</p></div></div><div class="origin-story reveal"><p>三年级那年，两个同姓黄的小男孩在纸上写写画画，其中一人画下了一枚印章：五颗五角星、两个交叉的 H，以及「双黄有限公司」几个字。那一刻，双黄的种子就此埋下。</p><p>如今我们已经初一，去往了不同的中学。那枚繁琐的印章，化作了由 <strong>S</strong> 与 <strong>H</strong> 正负形构成的极简现代 Logo，公司也升级成了“双黄集团”。</p><p>时隔一年再次维护这个网站，不仅是因为双黄已经走过了四个年头，更是因为——它是维系我们友谊的纽带。我想让我们的友谊，在这个赛博世界里一直进行下去。</p><p style="text-align: right; font-weight: 700; color: #B8860B; margin-top: 8px;">👉 点击上方任何 Logo，可以随时唤醒那段最初的记忆。</p></div></div></section><section class="section team-section" id="team"><div class="container"><div class="section-head reveal"><span class="section-tag">Core Team</span><h2>创始人名单</h2><p>双黄工作室的核心成员，带领团队不断探索引擎边界。</p></div><div class="team-grid"><div class="team-card reveal"><div class="team-avatar">🚀</div><div class="team-info"><h3>乘风changefun</h3><span class="team-role">主创始人</span><p>联系方式：1593661551</p></div></div><div class="team-card reveal"><div class="team-avatar">🦅</div><div class="team-info"><h3>桦落winnerbest</h3><span class="team-role">联合创始人</span><p>联系方式：63101473</p></div></div></div></div></section><section class="section blog-section" id="blog"><div class="container"><div class="section-head reveal"><span class="section-tag">DevLog</span><h2>最新动态</h2><p>记录双黄工作室的开发进度、版本更新与幕后故事。</p></div><div class="blog-list"><article class="blog-item reveal"><div class="blog-date">2026.11</div><div class="blog-content"><h3>双黄网官网 V2.0 正式上线，全站拥抱液态玻璃</h3><p>经过数天的打磨，全新官网终于与大家见面。这次我们引入了类似 iOS 的实时液态玻璃滤镜，并加入了外观设置面板，你可以自由调节透明度！</p><span class="blog-tag">官网动态</span></div></article><article class="blog-item reveal"><div class="blog-date">2025.1</div><div class="blog-content"><h3>《四边洲行动：3》重磅更新：新增僵尸逃跑模式</h3><p>我们为四边洲行动注入了全新的玩法！在原有的硬核射击基础上，加入了紧张刺激的僵尸逃跑模式。优化了寻路算法，僵尸潮将更加智能。</p><span class="blog-tag">版本更新</span></div></article></div></div></section><section class="section links-section" id="resources"><div class="container"><div class="section-head reveal"><span class="section-tag">Resources</span><h2>资源导航</h2><p>点击下方卡片，直达双黄网精选的优质平台。</p></div><div class="cards"><a class="card card-game reveal" href="https://shequ.codemao.cn/mobile/work?workid=238370086" target="_blank" rel="noopener"><span class="card-badge">工作室力作</span><div class="card-top"><span class="card-icon">🎯</span><div><h3>四边洲行动：3</h3><span class="site">一代硬核战术游戏</span></div></div><p>涵盖射击、僵尸逃跑、攻防与剧情四大模式，在 2D 引擎上呈现紧张刺激的战术对抗，用有限的框架承载硬核的玩法表达。</p><span class="card-go">开始战斗<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://shequ.codemao.cn/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">🐱</span><div><h3>编程猫社区</h3><span class="site">shequ.codemao.cn</span></div></div><p>面向青少年的图形化编程学习社区，作品分享、创作交流与灵感碰撞。</p><span class="card-go">前往社区<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://poki.com/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">🎮</span><div><h3>Poki 小游戏社区</h3><span class="site">poki.com</span></div></div><p>无需下载、打开即玩的海量免费在线小游戏合集，随时随地轻松一刻。</p><span class="card-go">开始游戏<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://draw.io/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">📊</span><div><h3>流程图工具</h3><span class="site">draw.io</span></div></div><p>专业级在线流程图、思维导图与架构图绘制工具，本地保存、即开即用。</p><span class="card-go">打开工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card reveal" href="https://github.com/" target="_blank" rel="noopener"><div class="card-top"><span class="card-icon">🐙</span><div><h3>GitHub 社区</h3><span class="site">github.com</span></div></div><p>全球最大的开源代码托管平台，汇聚开发者、项目与前沿技术实践。</p><span class="card-go">进入社区<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section><section class="contact-section" id="contact"><div class="container"><div class="contact-box reveal"><div class="contact-text"><h2>有合作意向或使用建议？<br />欢迎随时联系双黄集团</h2><p>添加官方 QQ，我们的工作人员将尽快回复您的问题。</p></div><div class="contact-actions"><div class="qq-card"><div><span class="label">官方 QQ</span><span class="value" id="qqValue">3527768104</span></div><button class="copy-btn" id="copyBtn" type="button">复制号码</button></div><a class="btn btn-primary" href="tencent://message/?uin=3527768104" target="_blank" rel="noopener">发起 QQ 对话</a></div></div></div></section><footer class="site-footer"><div class="container"><div class="footer-top"><a href="#top" class="brand"><span class="brand-mark" data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></span><span>双黄集团<small>SHUANGHUANG GROUP</small></span></a><nav class="footer-links"><a href="#top">首页</a><a href="#about">关于我们</a><a href="#team">创始人</a><a href="#blog">最新动态</a><a href="#resources">资源导航</a><a href="#contact">联系我们</a></nav></div><div class="footer-bottom"><span>© <span id="year">2025</span> 双黄集团 · 双黄网 版权所有</span><span>官方 QQ：3527768104</span></div></div></footer></div><div class="view view-settings" id="viewSettings"><header class="topbar glass"><a href="#" class="back-btn" aria-label="返回首页" id="backBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>外观设置</h1><span class="mark" data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></span></header><main class="wrap"><section class="preview" aria-label="液态玻璃预览"><div class="scene" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid-lines"></span></div><div class="preview-bar glass"><span class="pb-brand"><i data-logo-flip title="点击唤醒最初的记忆"><span class="logo-flipper"><span class="logo-front"><img src="logo.png" alt="双黄集团 Logo"></span><span class="logo-back"><img src="old-logo.png" alt="双黄有限公司印章"></span></span></i>双黄集团</span><span class="pb-links">首页 · 资源 · 联系</span><span class="pb-cta">立即联系</span></div><p class="preview-cap">顶部栏液态玻璃 · 实时预览</p></section><section class="panel"><div class="panel-head"><h2>液态玻璃透明度</h2><output id="alphaOut" for="alphaRange">55%</output></div><p class="panel-sub">拖动滑块调整透明度（0% 为全透明，100% 为实色）。</p><input id="alphaRange" class="range" type="range" min="0" max="100" step="1" value="55" aria-label="液态玻璃透明度" /><div class="range-scale"><span>0% (全透)</span><span>50% (半透)</span><span>100% (实色)</span></div><div class="presets"><button type="button" data-alpha="0">全透</button><button type="button" data-alpha="0.25">清透</button><button type="button" data-alpha="0.55" class="active">标准</button><button type="button" data-alpha="0.85">浓郁</button><button type="button" class="ghost" id="resetBtn">恢复默认</button></div><p class="hint">返回首页即可看到新的顶部栏效果，设置会保存在本机浏览器中。</p></section><a href="#" class="back-link" id="backLink2">← 返回首页</a></main></div></div><div class="game-modal-overlay" id="game-modal-overlay"><div class="game-modal"><button class="close-game-btn" id="close-game-btn" aria-label="关闭游戏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="game-tabs"><button class="game-tab active" data-target="panel-2048">2048</button><button class="game-tab" data-target="panel-shooter">枪战突围 (3D全屏)</button></div><div class="game-content-panel active" id="panel-2048"><div class="game-header"><div class="game-score-box"><span>SCORE</span><span id="game-score">0</span></div><button class="game-btn" id="new-game">重新开始</button></div><div class="game-board-container" id="game-board"><div class="game-grid-bg" id="grid-bg"></div><div class="tile-container" id="tile-container"></div><div class="game-overlay" id="game-overlay"><h3 id="overlay-title">游戏结束</h3><p>你最终得分是 <span id="final-score">0</span></p><button class="game-btn" onclick="document.getElementById('new-game').click()">再来一局</button></div></div></div><div class="game-content-panel" id="panel-shooter"><div class="shooter-container"><canvas id="shooter-canvas"></canvas><div class="crosshair"></div><button class="shooter-setting-btn" id="shooter-setting-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></button><div class="shooter-settings-panel hidden" id="shooter-settings"><h3>游戏设置</h3><div class="setting-row"><label><span>鼠标/滑动灵敏度</span><span id="sens-val">1.0x</span></label><input type="range" id="sens-slider" min="0.2" max="3" step="0.1" value="1"></div><div class="setting-row"><label><span>视野 (FOV)</span><span id="fov-val">66°</span></label><input type="range" id="fov-slider" min="60" max="100" step="1" value="66"></div><div class="setting-row"><label><span>画质</span><span id="quality-val">中</span></label><div class="quality-seg" id="quality-seg"><button type="button" data-q="low">低</button><button type="button" data-q="medium">中</button><button type="button" data-q="high">高</button></div></div><button class="rect-btn primary" id="close-settings-btn">返回游戏</button><button class="rect-btn danger" id="quit-game-btn">退出对局</button></div><div class="fire-btn" id="fire-btn"><div class="bullet-icon"></div></div><button class="aim-btn hide" id="aim-btn" type="button">镜</button><div class="mobile-controls"><div class="joystick-base" id="joystick-base"><div class="joystick-stick" id="joystick-stick"></div></div></div><div class="shooter-ui"><div class="shooter-top-ui"><div><div class="shooter-score" id="shooter-kills">击杀: 0</div><div class="shooter-hp-bar"><div class="shooter-hp-fill" id="shooter-hp"></div></div></div><div class="shooter-team-scores"><span class="t-score">T <span id="score-t">0</span></span><span>-</span><span class="ct-score"><span id="score-ct">0</span> CT</span></div><div class="team-panels"><div class="team-row" id="team-t"></div><div class="team-row" id="team-ct"></div></div></div></div><div class="shooter-overlay hidden" id="shooter-overlay"><h3 id="shooter-over-title">反恐精英胜利</h3><p id="shooter-over-desc">比分: 5 - 3</p><div class="countdown" id="shooter-countdown">3</div><div class="overlay-actions"><button class="rect-btn primary" id="overlay-retry-btn" type="button">再来一局</button><button class="rect-btn danger" id="overlay-exit-btn" type="button">返回官网</button></div></div></div></div></div></div><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -67,6 +84,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   const joystickBase = document.getElementById("joystick-base");
   const joystickStick = document.getElementById("joystick-stick");
   const fireBtn = document.getElementById("fire-btn");
+  const aimBtn = document.getElementById("aim-btn");
   const settingBtn = document.getElementById("shooter-setting-btn");
   const settingsPanel = document.getElementById("shooter-settings");
   const closeSettingsBtn = document.getElementById("close-settings-btn");
@@ -297,7 +315,7 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
   <div class="vig" id="sh-vig"></div>
   <div class="scoreboard" id="sh-scoreboard"></div>
   <div class="buy" id="sh-buy"><h4><span>购买装备</span><span style="display:flex;align-items:center;gap:10px"><b id="sh-buy-money">$800</b><i id="sh-buy-close" style="font-style:normal;cursor:pointer;opacity:.7;font-size:15px;pointer-events:auto">✕</i></span></h4><div class="grid" id="sh-buy-grid"></div><div class="tip">B 关闭 · 只在出生区与开局 20 秒内可购买</div></div>
-  <div class="btns"><button id="sh-buybtn">买</button><button id="sh-use">用</button><button id="sh-jump">跳</button><button id="sh-crouch">蹲</button><button id="sh-reload">换</button></div>
+  <div class="btns"><button id="sh-buybtn">买</button><button id="sh-use">用</button><button id="sh-primary">主</button><button id="sh-secondary">副</button><button id="sh-melee">刀</button><button id="sh-grenade">雷</button><button id="sh-jump">跳</button><button id="sh-crouch">蹲</button><button id="sh-reload">换</button></div>
   <div class="cheat-panel" id="sh-cheat">
     <button id="sh-cheat-btn">☰ 外挂</button>
     <div class="cheat-list" id="sh-cheat-list">
@@ -331,6 +349,10 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
   const crouchBtn = hud.querySelector("#sh-crouch");
   const reloadBtn = hud.querySelector("#sh-reload");
   const useBtn = hud.querySelector("#sh-use");
+  const meleeBtn = hud.querySelector("#sh-melee");
+  const grenadeBtn = hud.querySelector("#sh-grenade");
+  const primaryBtn = hud.querySelector("#sh-primary");
+  const secondaryBtn = hud.querySelector("#sh-secondary");
   const buyBtnEl = hud.querySelector("#sh-buybtn");
   const hintEl = hud.querySelector("#sh-hint");
   const stEl = hud.querySelector("#sh-st");
@@ -363,14 +385,16 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
   const BIND_DEFAULT = {
     forward: "w", back: "s", left: "a", right: "d",
     jump: "Space", crouch: "c", reload: "r", walk: "Shift",
-    primary: "1", secondary: "2", buy: "b", use: "e", score: "Tab"
+    primary: "1", secondary: "2", melee: "3", grenade: "4",
+    fire: "MouseLeft", zoom: "MouseRight", buy: "b", use: "e", score: "Tab"
   };
   const BIND_LABEL = {
     forward: "前进", back: "后退", left: "左移", right: "右移",
     jump: "跳跃", crouch: "下蹲", reload: "换弹", walk: "静步",
-    primary: "主武器", secondary: "副武器", buy: "购买菜单", use: "下包 / 拆包", score: "记分板"
+    primary: "主武器", secondary: "副武器", melee: "近战刀", grenade: "投掷物",
+    fire: "开火", zoom: "开镜", buy: "购买菜单", use: "下包 / 拆包", score: "记分板"
   };
-  const BIND_ORDER = ["forward", "back", "left", "right", "jump", "crouch", "reload", "walk", "primary", "secondary", "buy", "use", "score"];
+  const BIND_ORDER = ["forward", "back", "left", "right", "jump", "crouch", "reload", "walk", "primary", "secondary", "melee", "grenade", "fire", "zoom", "buy", "use", "score"];
 
   let binds = Object.assign({}, BIND_DEFAULT);
   try {
@@ -386,7 +410,7 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     if (k.length === 1) return k.toLowerCase();
     return k;
   }
-  const PRETTY = { Space: "空格", Shift: "Shift", Ctrl: "Ctrl", Tab: "Tab", Esc: "Esc", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→" };
+  const PRETTY = { Space: "空格", Shift: "Shift", Ctrl: "Ctrl", Tab: "Tab", Esc: "Esc", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", MouseLeft: "鼠标左键", MouseRight: "鼠标右键" };
   const prettyKey = (k) => PRETTY[k] || (k.length === 1 ? k.toUpperCase() : k);
 
   const touchOpenBtn = document.createElement("button");
@@ -445,17 +469,21 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
      ============================================================ */
   const btnBuyEl = hud.querySelector("#sh-buybtn");
   const btnsWrap = hud.querySelector(".btns");
-  const TOUCH_KEYS = ["stick", "fire", "buy", "use", "jump", "crouch", "reload"];
-  const TOUCH_LABEL = { stick: "摇杆", fire: "开火", buy: "买", use: "用", jump: "跳", crouch: "蹲", reload: "换" };
+  const TOUCH_KEYS = ["stick", "fire", "buy", "use", "primary", "secondary", "melee", "grenade", "jump", "crouch", "reload"];
+  const TOUCH_LABEL = { stick: "摇杆", fire: "开火", buy: "买", use: "用", primary: "主武器", secondary: "副武器", melee: "刀", grenade: "雷", jump: "跳", crouch: "蹲", reload: "换" };
   const TOUCH_EL = {
     stick: joystickBase, fire: fireBtn,
-    buy: btnBuyEl, use: useBtn, jump: jumpBtn, crouch: crouchBtn, reload: reloadBtn
+    buy: btnBuyEl, use: useBtn, primary: primaryBtn, secondary: secondaryBtn, melee: meleeBtn, grenade: grenadeBtn, jump: jumpBtn, crouch: crouchBtn, reload: reloadBtn
   };
   const TOUCH_DEFAULT = {
     stick: { x: 0.2, y: 0.8, s: 1 },
     fire: { x: 0.84, y: 0.82, s: 1 },
     buy: { x: 0.9, y: 0.55, s: 1 },
     use: { x: 0.9, y: 0.45, s: 1 },
+    primary: { x: 0.78, y: 0.55, s: 1 },
+    secondary: { x: 0.66, y: 0.55, s: 1 },
+    melee: { x: 0.78, y: 0.45, s: 1 },
+    grenade: { x: 0.66, y: 0.45, s: 1 },
     jump: { x: 0.9, y: 0.35, s: 1 },
     crouch: { x: 0.78, y: 0.35, s: 1 },
     reload: { x: 0.9, y: 0.25, s: 1 }
@@ -1043,7 +1071,9 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     famas:  { name: "Famas",       slot: 1, dmg: 31, rpm: 700, mag: 25, reserve: 90, spread: 0.0076, recoil: 0.0115, reload: 2.5,  auto: true, head: 3.2, price: 2050, model: "rifle",  team: "CT" },
     mp9:    { name: "MP9",         slot: 1, dmg: 23, rpm: 850, mag: 30, reserve: 90, spread: 0.0115, recoil: 0.0095, reload: 2.2,  auto: true, head: 3.0, price: 1250, model: "rifle",  team: "CT" },
     ssg08:  { name: "SSG 08",       slot: 1, dmg: 80, rpm: 48,  mag: 10, reserve: 30, spread: 0.0040, recoil: 0.0300, reload: 2.9,  auto: false, head: 2.8, price: 1700, model: "awp",    zoom: true },
-    awp:    { name: "AWP",         slot: 1, dmg: 115, rpm: 41, mag: 5,  reserve: 30, spread: 0.0035, recoil: 0.0400, reload: 3.2,  auto: false, head: 2.5, price: 4750, model: "awp",    zoom: true }
+    awp:    { name: "AWP",         slot: 1, dmg: 115, rpm: 41, mag: 5,  reserve: 30, spread: 0.0035, recoil: 0.0400, reload: 3.2,  auto: false, head: 2.5, price: 4750, model: "awp",    zoom: true },
+    knife:  { name: "格斗匕首",     slot: 3, dmg: 55, rpm: 120, mag: 1,  reserve: 0,  spread: 0.0200, recoil: 0,      reload: 0,   auto: false, head: 2.0, price: 0,    model: "knife" },
+    grenade:{ name: "投掷物",       slot: 4, dmg: 0,  rpm: 60,  mag: 1,  reserve: 0,  spread: 0,      recoil: 0,      reload: 0,   auto: false, head: 1,   price: 0,    model: "grenade" }
   };
 
   const gunRig = new THREE.Group();
@@ -1109,6 +1139,22 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     return g;
   }
 
+  function buildKnife() {
+    const g = new THREE.Group();
+    g.add(box(0.035, 0.05, 0.16, MAT.dark, 0, -0.02, 0.12));
+    const blade = box(0.02, 0.075, 0.34, MAT.metal, 0, 0.0, -0.12);
+    g.add(blade);
+    g.add(box(0.05, 0.02, 0.03, MAT.body, 0, 0.0, 0.02));
+    return g;
+  }
+  function buildGrenade() {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), MAT.body);
+    body.position.set(0, 0, -0.05); g.add(body);
+    g.add(box(0.03, 0.03, 0.03, MAT.metal, 0, 0.06, -0.05));
+    return g;
+  }
+
   const gunModels = {};
   function registerModel(key, obj, pos, rot, scale) {
     obj.position.set(pos[0], pos[1], pos[2]);
@@ -1130,6 +1176,8 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
   registerModel("mac10", buildRifle({ wood: false, barrel: 0.18 }), [0.26, -0.27, -0.6], [0.05, 0.07, 0], 0.66);
   registerModel("mp9", buildRifle({ wood: false, barrel: 0.18 }), [0.26, -0.27, -0.6], [0.05, 0.07, 0], 0.66);
   registerModel("ssg08", buildRifle({ wood: false, barrel: 0.4, scope: true }), [0.24, -0.27, -0.6], [0.04, 0.06, 0], 0.7);
+  registerModel("knife", buildKnife(), [0.27, -0.25, -0.55], [0.1, 0.1, 0], 0.9);
+  registerModel("grenade", buildGrenade(), [0.27, -0.25, -0.55], [0.05, 0.1, 0], 1);
 
   // 枪口火焰
   const flash = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -1237,7 +1285,8 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     kills: 0, deaths: 0, money: 800,
     team: "CT",
     primary: null, secondary: "usp", kit: false,
-    hasBomb: false, zoom: false, moving: false,
+    slot: 2, throwType: "he", grenades: { he: 1, flash: 1, smoke: 1 },
+    hasBomb: false, zoom: false, moving: false, walking: false,
     flyActive: false, lastJumpT: 0
   };
   const EYE_STAND = 1.66, EYE_CROUCH = 1.16, RADIUS = 0.34;
@@ -1287,6 +1336,18 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
 
   // 当前武器
   const GUN = { key: "usp", ammo: 12, reserve: 24, reloading: false, reloadEnd: 0, cd: 0, recoil: 0, kick: 0 };
+  // 相机后座偏移（上抬 + 左右摇摆），松手后随 recoil 一起衰减回正，不污染瞄准基线
+  let recoilPitch = 0, recoilYaw = 0;
+  // 弹道状态分层：跑跳(空中) > 跑 > 走(静步) > 走蹲 > 停；站立停与蹲停散布相同
+  function stateSpreadMul() {
+    if (!player.onGround) return 2.2;   // 跑跳 / 空中：最大
+    if (player.moving) {
+      if (player.crouch) return 1.1;    // 走蹲
+      if (player.walking) return 1.3;   // 走（静步）
+      return 1.7;                       // 跑
+    }
+    return 1.0;                          // 站立静止 / 蹲静止：相同，最小
+  }
   const gunDef = () => WDEF[GUN.key];
 
   function equip(key) {
@@ -1294,10 +1355,18 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     const d = WDEF[key];
     GUN.key = key; GUN.ammo = d.mag; GUN.reserve = d.reserve;
     GUN.reloading = false; GUN.cd = 0.18; GUN.recoil = 0;
+    player.slot = d.slot;
     for (const k in gunModels) gunModels[k].visible = (k === key);
     flash.position.set(0, 0.015, d.model === "pistol" ? -0.55 : (d.model === "awp" ? -1.05 : -0.88));
-    wnameEl.textContent = d.name;
+    if (key === "grenade") {
+      const gn = { he: "HE 手雷", flash: "闪光弹", smoke: "烟雾弹" };
+      wnameEl.textContent = gn[player.throwType] || "投掷物";
+      GUN.ammo = player.grenades[player.throwType] || 0;
+    } else {
+      wnameEl.textContent = d.name;
+    }
     updateAmmoUI();
+    updateAimBtn();
   }
 
   /* ============================================================
@@ -1326,7 +1395,7 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     return {
       team, mesh: g, head, body,
       pos: g.position, yaw: 0, hp: 100 + (Math.random() * 10 - 5), alive: true,
-      fireCd: 0, burst: 0, thinkCd: 0, path: null, pathIdx: 0,
+      fireCd: 0, burst: 0, thinkCd: 0, path: null, pathIdx: 0, stun: 0,
       obj: null, objSite: null, plantT: 0, defuseT: 0, hasBomb: false,
       engaged: false, aimT: 0,
       role: "entry", holdUntil: 0, rally: null, strafeT: 0, strafeDir: 1,
@@ -1472,10 +1541,17 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
 
     player.hp = 100; player.alive = true; player.hasBomb = false;
     player.flyActive = false; player.lastJumpT = 0;
+    player.grenades = { he: 1, flash: 1, smoke: 1 };
+    player.throwType = "he";
+    for (const p of projectiles) scene.remove(p.mesh); projectiles.length = 0;
+    for (const s of smokes) scene.remove(s.mesh); smokes.length = 0;
+    for (const x of blasts) scene.remove(x.mesh); blasts.length = 0;
     stopSpectate();
     player.vel.set(0, 0, 0);
     player.zoom = false; applyCameraFov();
+    recoilPitch = 0; recoilYaw = 0;
     crossEl.classList.remove("hide");
+    updateAimBtn();
 
     if (!keepWeapon) player.primary = null;
     const sp = player.team === "CT" ? CT_SPAWNS[0] : T_SPAWNS[0];
@@ -1762,6 +1838,7 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     const btns = hud.querySelector(".btns");
     if (btns) btns.style.display = show ? "" : "none";
     hud.classList.toggle("kbui", !show);
+    updateAimBtn();
   }
   /* ---------- 手机横屏优先：真实像素铺满 + 竖屏引导 ---------- */
   const gameModal = (container.closest && container.closest(".game-modal")) || container.parentElement || null;
@@ -1901,6 +1978,16 @@ document.head.appendChild(rotateStyle);
   const isUiTarget = (e) => !!(e.target && e.target.closest && e.target.closest("button, .cheat-list, .buy, input, select, a, #sh-touch-edit, .team-panels, .scoreboard, .radar"));
   document.addEventListener("mousedown", (e) => {
     if (isUiTarget(e)) return;
+    if (bindTarget) {
+      e.preventDefault(); e.stopPropagation();
+      const mk = e.button === 2 ? "MouseRight" : "MouseLeft";
+      const old = binds[bindTarget];
+      const conflict = Object.keys(binds).find((a) => a !== bindTarget && binds[a] === mk);
+      binds[bindTarget] = mk;
+      if (conflict) binds[conflict] = old;
+      bindTarget = null; saveBinds(); renderBinds();
+      return;
+    }
     if (!player.alive) { cycleSpectate(e.button === 2 ? -1 : 1); return; }
     if (pointerLocked) {
       if (e.button === 0) { if (gunDef().auto) firing = true; else semiQueued = true; }
@@ -1928,10 +2015,21 @@ document.head.appendChild(rotateStyle);
     switchWeapon(e.deltaY > 0 ? 2 : 1);
   }, { passive: false });
 
+  function updateAimBtn() {
+    if (!aimBtn) return;
+    const can = !!gunDef().zoom;
+    const show = touchUsed && !pointerLocked && can;
+    aimBtn.classList.toggle("hide", !show);
+    aimBtn.classList.toggle("on", player.zoom && can);
+    if (!can && player.zoom) { player.zoom = false; applyCameraFov(); crossEl.classList.remove("hide"); }
+  }
+
   function toggleZoom() {
+    if (!gunDef().zoom) return;
     player.zoom = !player.zoom;
     applyCameraFov();
     crossEl.classList.toggle("hide", player.zoom);
+    updateAimBtn();
   }
 
   // 键盘：e.key 与 e.code 双通道，兼容输入法/非美式布局
@@ -1974,9 +2072,13 @@ document.head.appendChild(rotateStyle);
       if (k === binds.reload) reload();
       else if (k === binds.primary) switchWeapon(1);
       else if (k === binds.secondary) switchWeapon(2);
+      else if (k === binds.melee) switchWeapon(3);
+      else if (k === binds.grenade) switchWeapon(4);
+      else if (k === binds.zoom) toggleZoom();
       else if (k === binds.buy) toggleBuy();
       else if (k === binds.score) { e.preventDefault(); toggleScoreboard(true); }
       else if (k === binds.jump) jump();
+      else if (k === binds.fire) { if (gunDef().auto) firing = true; else semiQueued = true; }
       else if (k === "Escape") {
         if (!settingsPanel.classList.contains("hidden")) exitToSite();
         else if (!buyEl.classList.contains("show")) { settingsPanel.classList.remove("hidden"); pause(); }
@@ -1989,6 +2091,7 @@ document.head.appendChild(rotateStyle);
     const ck = codeKey(e);
     pressed[k] = false;
     if (ck && ck !== k) pressed[ck] = false;
+    if (k === binds.fire) firing = false;
     if (k === binds.score) toggleScoreboard(false);
   });
   window.addEventListener("blur", () => { for (const k in pressed) pressed[k] = false; firing = false; });
@@ -2058,6 +2161,16 @@ document.head.appendChild(rotateStyle);
   });
   fireBtn.addEventListener("touchcancel", () => { fireBtnTouch = null; firing = false; });
 
+  if (aimBtn) {
+    const aimToggle = (e) => {
+      if (touchEditing) return;
+      e.preventDefault(); e.stopPropagation();
+      if (gunDef().zoom) toggleZoom();
+    };
+    aimBtn.addEventListener("touchstart", aimToggle, { passive: false });
+    aimBtn.addEventListener("mousedown", aimToggle);
+  }
+
   function holdBtn(el, on, off) {
     el.addEventListener("touchstart", (e) => { if (touchEditing) return; e.preventDefault(); on(); }, { passive: false });
     el.addEventListener("touchend", () => off());
@@ -2066,10 +2179,14 @@ document.head.appendChild(rotateStyle);
     el.addEventListener("mouseup", () => off());
     el.addEventListener("mouseleave", () => off());
   }
-  holdBtn(jumpBtn, jump, () => {});
+  holdBtn(jumpBtn, () => { pressed[binds.jump] = true; jump(); }, () => { pressed[binds.jump] = false; });
   holdBtn(crouchBtn, () => { pressed[binds.crouch] = true; }, () => { pressed[binds.crouch] = false; });
   holdBtn(reloadBtn, () => reload(), () => {});
   holdBtn(useBtn, () => { using = true; }, () => { using = false; });
+  holdBtn(meleeBtn, () => switchWeapon(3), () => {});
+  holdBtn(grenadeBtn, () => switchWeapon(4), () => {});
+  holdBtn(primaryBtn, () => switchWeapon(1), () => {});
+  holdBtn(secondaryBtn, () => switchWeapon(2), () => {});
   holdBtn(buyBtnEl, () => toggleBuy(), () => {});
   buyCloseEl.addEventListener("click", (e) => { e.stopPropagation(); toggleBuy(false); });
 
@@ -2160,16 +2277,110 @@ document.head.appendChild(rotateStyle);
 
   const _v1 = new THREE.Vector3();
 
+  /* ===== 近战刀 / 投掷物 ===== */
+  const projectiles = [];
+  const smokes = [];
+  const blasts = [];
+  const THROW_NAMES = { he: "HE 手雷", flash: "闪光弹", smoke: "烟雾弹" };
+
+  function spawnBlast(pos, color) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthWrite: false }));
+    m.position.copy(pos); scene.add(m);
+    blasts.push({ mesh: m, life: 0.45, max: 0.45 });
+  }
+
+  function meleeSlash() {
+    GUN.cd = 0.5; GUN.kick = 1;
+    const origin = camera.getWorldPosition(new THREE.Vector3());
+    const dir = camera.getWorldDirection(new THREE.Vector3());
+    let hitAny = false;
+    for (const b of bots) {
+      if (!b.alive || b.team === player.team) continue;
+      const to = new THREE.Vector3(b.pos.x, b.pos.y + 1.1, b.pos.z).sub(origin);
+      const dist = to.length();
+      if (dist > 2.4) continue;
+      if (to.normalize().dot(dir) > 0.55) { damageBot(b, 55, false, true); hitAny = true; }
+    }
+    if (hitAny) sfx.hit(); else sfx.empty();
+  }
+
+  function throwGrenade() {
+    const type = player.throwType;
+    if ((player.grenades[type] || 0) <= 0) { sfx.empty(); GUN.cd = 0.3; addFeed("没有 " + THROW_NAMES[type]); return; }
+    player.grenades[type]--;
+    GUN.cd = 0.65; GUN.kick = 1;
+    const origin = camera.getWorldPosition(new THREE.Vector3());
+    const dir = camera.getWorldDirection(new THREE.Vector3());
+    const col = type === "he" ? 0xff7a1a : type === "flash" ? 0xfff2a0 : 0x6b6f75;
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshLambertMaterial({ color: col }));
+    mesh.position.copy(origin); scene.add(mesh);
+    const vel = dir.multiplyScalar(13); vel.y += 4.5;
+    projectiles.push({ mesh, type, vel, t: 0 });
+    GUN.ammo = player.grenades[type];
+    updateAmmoUI();
+  }
+
+  function detonate(p) {
+    const pos = p.mesh.position;
+    if (p.type === "he") {
+      sfx.boom(); spawnBlast(pos, 0xff8a2a);
+      for (const b of bots) {
+        if (!b.alive || b.team === player.team) continue;
+        const d = b.pos.distanceTo(pos);
+        if (d < 3.6) damageBot(b, Math.round(90 * (1 - d / 3.6) + 15), false, true);
+      }
+    } else if (p.type === "flash") {
+      sfx.beep(true); spawnBlast(pos, 0xfff2a0);
+      for (const b of bots) {
+        if (!b.alive || b.team === player.team) continue;
+        if (b.pos.distanceTo(pos) < 7) b.stun = 3.5;
+      }
+    } else {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, 2.6, 14), new THREE.MeshLambertMaterial({ color: 0x8a8f96, transparent: true, opacity: 0.5, depthWrite: false }));
+      mesh.position.set(pos.x, pos.y + 1.2, pos.z); scene.add(mesh);
+      smokes.push({ mesh, life: 12 });
+    }
+  }
+
+  function updateProjectiles(dt) {
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.vel.y -= GRAVITY * dt;
+      p.mesh.position.addScaledVector(p.vel, dt);
+      p.t += dt;
+      const gh = groundHeight(p.mesh.position.x, p.mesh.position.z, p.mesh.position.y);
+      if (p.mesh.position.y <= gh + 0.05 || p.t > 4) {
+        detonate(p); scene.remove(p.mesh); projectiles.splice(i, 1);
+      }
+    }
+    for (let i = smokes.length - 1; i >= 0; i--) {
+      const s = smokes[i]; s.life -= dt;
+      s.mesh.material.opacity = 0.5 * Math.min(1, s.life / 3);
+      if (s.life <= 0) { scene.remove(s.mesh); smokes.splice(i, 1); }
+    }
+    for (let i = blasts.length - 1; i >= 0; i--) {
+      const x = blasts[i]; x.life -= dt;
+      const k = Math.max(0, x.life / x.max);
+      x.mesh.scale.setScalar(1 + (1 - k) * 1.6);
+      x.mesh.material.opacity = 0.85 * k;
+      if (x.life <= 0) { scene.remove(x.mesh); blasts.splice(i, 1); }
+    }
+  }
+
   function shoot() {
     if (!player.alive || GUN.reloading || GUN.cd > 0) return;
     if (G.phase === "ended" || G.phase === "over" || G.phase === "freeze") return;
     const d = gunDef();
+    if (d.slot === 3) { meleeSlash(); return; }
+    if (d.slot === 4) { throwGrenade(); return; }
     if (GUN.ammo <= 0) { sfx.empty(); GUN.cd = 0.3; reload(); return; }
     GUN.ammo--;
     GUN.cd = 60 / d.rpm;
-    GUN.recoil = Math.min(GUN.recoil + d.recoil, 0.1);
+    GUN.recoil = Math.min(GUN.recoil + d.recoil, 0.12);
     GUN.kick = 1;
-    player.pitch = Math.min(Math.PI / 2 - 0.03, player.pitch + d.recoil * 0.55);
+    // CS 式后座：上抬 + 左右随机摇摆，作用于相机偏移，停火后回正
+    recoilPitch = Math.min(0.5, recoilPitch + d.recoil * 0.55);
+    recoilYaw += (Math.random() - 0.5) * d.recoil * 1.7;
     if (d.dmg >= 100) sfx.shotBig(); else sfx.shot();
     updateAmmoUI();
 
@@ -2195,9 +2406,7 @@ document.head.appendChild(rotateStyle);
 
     // 弹道散布：静止小、移动放大、下蹲更稳、空中放大；开镜收束；无随机弹道作弊归零
     let spread = d.spread * (1 + GUN.recoil * 6);
-    spread *= player.onGround ? 1 : 2.2;
-    spread *= player.moving ? 1.7 : 1;
-    spread *= player.crouch ? 0.7 : 1;
+    spread *= stateSpreadMul();
     spread *= player.zoom ? 0.22 : 1;
     if (CHEATS.noSpread) spread = 0;
     if (spread > 0) {
@@ -2308,6 +2517,15 @@ document.head.appendChild(rotateStyle);
     if (G.phase === "ended") return;
     if (slot === 1 && player.primary) equip(player.primary);
     else if (slot === 2) equip(player.secondary);
+    else if (slot === 3) equip("knife");
+    else if (slot === 4) { if (GUN.key === "grenade") cycleGrenade(); else equip("grenade"); }
+  }
+
+  function cycleGrenade() {
+    const order = ["he", "flash", "smoke"];
+    const i = order.indexOf(player.throwType);
+    player.throwType = order[(i + 1) % order.length];
+    equip("grenade");
   }
 
   function updateAmmoUI() {
@@ -2327,7 +2545,7 @@ document.head.appendChild(rotateStyle);
     const now = performance.now();
     // 飞天作弊：双击跳跃进入 / 退出自由飞行
     if (CHEATS.fly) {
-      if (now - player.lastJumpT < 350) {
+      if (now - player.lastJumpT < 500) {
         player.flyActive = !player.flyActive;
         player.lastJumpT = 0;
         player.vel.y = 0;
@@ -2374,18 +2592,73 @@ document.head.appendChild(rotateStyle);
   function canBuy() {
     return player.alive && G.buyLeft > 0 && G.phase !== "ended" && G.phase !== "over" && inBuyZone();
   }
+  let buyView = "grid", buyListSlot = 1;
+
+  function weaponSilSvg(kind) {
+    const s = "#d8dee6";
+    if (kind === "pistol") return `<svg viewBox="0 0 120 40" fill="none"><rect x="20" y="12" width="62" height="9" rx="2" fill="${s}"/><rect x="24" y="21" width="10" height="14" rx="2" fill="${s}" transform="rotate(12 29 21)"/><rect x="82" y="14" width="26" height="4" fill="${s}"/></svg>`;
+    if (kind === "knife") return `<svg viewBox="0 0 120 40" fill="none"><path d="M30 26 L86 10 L92 16 L36 30 Z" fill="${s}"/><rect x="16" y="24" width="16" height="7" rx="2" fill="#8a6a3a" transform="rotate(-8 24 27)"/></svg>`;
+    if (kind === "grenade") return `<svg viewBox="0 0 120 40" fill="none"><circle cx="60" cy="23" r="13" fill="${s}"/><rect x="55" y="6" width="10" height="6" rx="2" fill="${s}"/></svg>`;
+    return `<svg viewBox="0 0 120 40" fill="none"><rect x="14" y="14" width="66" height="8" rx="2" fill="${s}"/><rect x="80" y="16" width="34" height="3.5" fill="${s}"/><rect x="34" y="22" width="9" height="12" rx="2" fill="${s}" transform="rotate(10 38 22)"/><rect x="16" y="22" width="14" height="6" rx="2" fill="${s}"/><rect x="58" y="9" width="18" height="4" rx="1" fill="${s}"/></svg>`;
+  }
+  function kindOf(key) {
+    if (key === "knife") return "knife";
+    if (key === "grenade") return "grenade";
+    const d = WDEF[key]; if (!d) return "rifle";
+    return d.model === "pistol" || d.model === "deagle" ? "pistol" : "rifle";
+  }
+
   function renderBuy() {
     buyGridEl.innerHTML = "";
     buyMoneyEl.textContent = "$" + Math.round(player.money);
-    BUY_LIST.forEach((it) => {
-      const locked = it.team && it.team !== player.team;
-      const poor = player.money < it.price;
-      const el = document.createElement("div");
-      el.className = "item" + (locked || poor ? " no" : "");
-      el.innerHTML = "<span>" + it.label + "</span><b>" + (locked ? "阵营不符" : "$" + it.price) + "</b>";
-      el.addEventListener("click", (ev) => { ev.stopPropagation(); doBuy(it); });
-      buyGridEl.appendChild(el);
+    const loPrimary = player.primary ? WDEF[player.primary].name : "无（手持副武器）";
+    const loSecondary = WDEF[player.secondary] ? WDEF[player.secondary].name : "副武器";
+    const loThrow = THROW_NAMES[player.throwType] + "  ×" + (player.grenades[player.throwType] || 0);
+
+    if (buyView === "list") {
+      const back = document.createElement("button");
+      back.className = "rect-btn wl-back"; back.textContent = "← 返回四宫格";
+      back.addEventListener("click", (e) => { e.stopPropagation(); buyView = "grid"; renderBuy(); });
+      buyGridEl.appendChild(back);
+      const list = document.createElement("div"); list.className = "weapon-list";
+      Object.keys(WDEF).forEach((id) => {
+        const d = WDEF[id];
+        if (d.slot !== buyListSlot || d.price === 0) return;
+        const locked = d.team && d.team !== player.team;
+        const poor = player.money < d.price;
+        const row = document.createElement("div");
+        row.className = "wl-item" + (locked || poor ? " no" : "");
+        row.innerHTML = `<div class="wsil">${weaponSilSvg(kindOf(id))}</div><div class="info"><b>${d.name}</b><span>${locked ? "阵营不符" : "可装备"}</span></div><div class="price">${locked ? "—" : "$" + d.price}</div>`;
+        row.addEventListener("click", (e) => { e.stopPropagation(); doBuy({ id, price: d.price, label: d.name, team: d.team }); });
+        list.appendChild(row);
+      });
+      if (buyListSlot === 1) BUY_LIST.filter((it) => it.id === "armor" || it.id === "kit").forEach((it) => {
+        const locked = it.team && it.team !== player.team;
+        const poor = player.money < it.price;
+        const row = document.createElement("div");
+        row.className = "wl-item" + (locked || poor ? " no" : "");
+        row.innerHTML = `<div class="wsil">${weaponSilSvg("grenade")}</div><div class="info"><b>${it.label}</b><span>${locked ? "阵营不符" : "装备"}</span></div><div class="price">${locked ? "—" : "$" + it.price}</div>`;
+        row.addEventListener("click", (e) => { e.stopPropagation(); doBuy(it); });
+        list.appendChild(row);
+      });
+      buyGridEl.appendChild(list);
+      return;
+    }
+
+    const grid = document.createElement("div"); grid.className = "loadout-grid";
+    const cells = [
+      { cat: "主武器", name: loPrimary, meta: "点击选择", kind: "rifle", act: () => { buyListSlot = 1; buyView = "list"; renderBuy(); } },
+      { cat: "副武器", name: loSecondary, meta: "点击选择", kind: "pistol", act: () => { buyListSlot = 2; buyView = "list"; renderBuy(); } },
+      { cat: "近战", name: "格斗匕首", meta: "近身一击", kind: "knife", act: () => { equip("knife"); toggleBuy(false); } },
+      { cat: "投掷物", name: loThrow, meta: "点击切换类型", kind: "grenade", act: () => { cycleGrenade(); renderBuy(); } }
+    ];
+    cells.forEach((c) => {
+      const cell = document.createElement("div"); cell.className = "loadout-cell";
+      cell.innerHTML = `<span class="cat">${c.cat}</span><div class="wsil">${weaponSilSvg(c.kind)}</div><span class="wname">${c.name}</span><span class="wmeta">${c.meta}</span>`;
+      cell.addEventListener("click", (e) => { e.stopPropagation(); c.act(); });
+      grid.appendChild(cell);
     });
+    buyGridEl.appendChild(grid);
   }
   function doBuy(it) {
     if (!canBuy()) { addFeed("现在不能购买"); return; }
@@ -2407,6 +2680,7 @@ document.head.appendChild(rotateStyle);
     const open = force !== undefined ? force : !buyEl.classList.contains("show");
     if (open) {
       if (!canBuy()) { addFeed("只能在出生区、开局 20 秒内购买"); return; }
+      buyView = "grid";
       renderBuy();
       buyEl.classList.add("show");
       hud.classList.add("buyopen");
@@ -2430,6 +2704,14 @@ document.head.appendChild(rotateStyle);
     });
   }
 
+  function insideSmoke(x, z, y) {
+    for (const s of smokes) {
+      const dx = x - s.mesh.position.x, dz = z - s.mesh.position.z;
+      if (Math.hypot(dx, dz) < 2.6 && y > s.mesh.position.y - 1.3 && y < s.mesh.position.y + 1.3) return true;
+    }
+    return false;
+  }
+
   function nearestEnemy(b) {
     const cands = [];
     if (!CHEATS.silent && player.alive && player.team !== b.team) cands.push({ kind: "player", x: player.pos.x, z: player.pos.z, y: player.pos.y + 1.5 });
@@ -2440,7 +2722,7 @@ document.head.appendChild(rotateStyle);
     let best = null, bestScore = 1e9;
     for (const c of cands) {
       const d = Math.hypot(c.x - b.pos.x, c.z - b.pos.z);
-      const vis = d < 44 && losClear(b.pos.x, b.pos.y + 1.3, b.pos.z, c.x, c.y, c.z);
+      const vis = d < 44 && !insideSmoke(b.pos.x, b.pos.y + 1.3, b.pos.z) && !insideSmoke(c.x, c.y, c.z) && losClear(b.pos.x, b.pos.y + 1.3, b.pos.z, c.x, c.y, c.z);
       const score = d + (vis ? 0 : 80);
       if (score < bestScore) { bestScore = score; best = c; best.d = d; best.vis = vis; }
     }
@@ -2463,7 +2745,9 @@ document.head.appendChild(rotateStyle);
     for (const b of bots) {
       if (!b.alive) continue;
       const tgt = nearestEnemy(b);
-      const seesTarget = !!tgt && tgt.vis && tgt.d < 40;
+      if (b.stun > 0) b.stun -= dt;
+      const stunned = b.stun > 0;
+      const seesTarget = !stunned && !!tgt && tgt.vis && tgt.d < 40;
       b.thinkCd -= dt;
       b.fireCd -= dt;
 
@@ -2659,6 +2943,7 @@ document.head.appendChild(rotateStyle);
 
     player.crouch = isDown("crouch");
     const walking = isDown("walk");
+    player.walking = walking;
     let speed = player.crouch ? CROUCH_SPEED : (walking ? WALK_SPEED : SPEED);
     if (CHEATS.speed) speed *= 1.6;
     player.moving = mag > 0.05;
@@ -2677,7 +2962,7 @@ document.head.appendChild(rotateStyle);
     if (CHEATS.fly && player.flyActive) {
       // 飞行：自由悬浮，空格上升、下蹲键下降；高度不设上限，仅防止穿入地下
       const up = isDown("jump"), dn = player.crouch;
-      player.vel.y = (up ? 6.0 : 0) - (dn ? 6.0 : 0);
+      player.vel.y = (up ? 9.0 : 0) - (dn ? 9.0 : 0);
       player.pos.y += player.vel.y * dt;
       if (player.pos.y < pgh) { player.pos.y = pgh; player.vel.y = 0; }
       player.onGround = false;
@@ -2692,7 +2977,7 @@ document.head.appendChild(rotateStyle);
     const bob = player.onGround ? Math.sin(bobT) * 0.018 * Math.min(1, mag) : 0;
     const eye = player.crouch ? EYE_CROUCH : EYE_STAND;
     camera.position.set(player.pos.x, player.pos.y + eye + bob, player.pos.z);
-    camera.rotation.set(player.pitch, player.yaw, 0);
+    camera.rotation.set(player.pitch + recoilPitch, player.yaw + recoilYaw, 0);
   }
 
   let bobT = 0;
@@ -2700,6 +2985,8 @@ document.head.appendChild(rotateStyle);
   function updateWeapon(dt) {
     GUN.cd = Math.max(0, GUN.cd - dt);
     GUN.recoil *= Math.pow(0.02, dt);
+    recoilPitch *= Math.pow(0.02, dt);
+    recoilYaw *= Math.pow(0.02, dt);
     GUN.kick = Math.max(0, GUN.kick - dt * 9);
     if (GUN.reloading && now >= GUN.reloadEnd) finishReload();
 
@@ -2959,6 +3246,7 @@ document.head.appendChild(rotateStyle);
     updateBots(dt);
     separateUnits();
     updateWeapon(dt);
+    updateProjectiles(dt);
     if (now - radarClock > 1 / 15) { drawRadar(); radarClock = now; }
     if (now - panelClock > 0.25) { refreshTeamPanels(); panelClock = now; }
 
@@ -3094,13 +3382,18 @@ document.head.appendChild(rotateStyle);
   window.resumeShooter = resume;
   window.exitShooterToSite = exitToSite;
   window.__shooterDebug = {
-    bots, player, GUN, G,
+    bots, player, GUN, G, CHEATS, pressed, camera,
     collide, losClear, groundHeight, platBlocks, bfsPath, PLATS, STAIRS,
     get running() { return running; },
     shootOnce: () => { GUN.cd = 0; shoot(); },
     setFiring: (v) => { firing = !!v; },
     setAmmo: (a) => { GUN.ammo = a; updateAmmoUI(); },
     equip: (k) => equip(k),
+    switchWeapon: (s) => switchWeapon(s),
+    throwCount: () => projectiles.length,
+    smokeCount: () => smokes.length,
+    spreadMul: () => stateSpreadMul(),
+    recoilOff: () => ({ p: recoilPitch, y: recoilYaw }),
     give: (money) => { player.money = money; updateMoneyUI(); },
     startRound: () => setupRound(true),
     killPlayer: () => damagePlayer(999),
@@ -3119,6 +3412,7 @@ document.head.appendChild(rotateStyle);
     setTouch: (k, x, y) => { if (touchLayout[k]) { touchLayout[k].x = x; touchLayout[k].y = y; applyTouchLayout(); saveTouchLayout(); } },
     editTouch: enterTouchEdit,
     fov: () => camera.fov,
+    setTouchUsed: () => { touchUsed = true; updateTouchUI(); },
     fits: () => ({ w: container.clientWidth, h: container.clientHeight }),
     binds: () => binds,
     setBind: (a, k) => { binds[a] = k; saveBinds(); renderBinds(); }
