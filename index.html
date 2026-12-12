@@ -1236,7 +1236,8 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     kills: 0, deaths: 0, money: 800,
     team: "CT",
     primary: null, secondary: "usp", kit: false,
-    hasBomb: false, zoom: false, moving: false
+    hasBomb: false, zoom: false, moving: false,
+    flyActive: false, lastJumpT: 0
   };
   const EYE_STAND = 1.66, EYE_CROUCH = 1.16, RADIUS = 0.34;
   const SPEED = 5.4, WALK_SPEED = 3.2, CROUCH_SPEED = 2.2, GRAVITY = 21, JUMP_V = 6.1;
@@ -1468,6 +1469,7 @@ html.cheat-active .sh-fps .cheat-panel{display:block}
     progEl.classList.remove("show");
 
     player.hp = 100; player.alive = true; player.hasBomb = false;
+    player.flyActive = false; player.lastJumpT = 0;
     stopSpectate();
     player.vel.set(0, 0, 0);
     player.zoom = false; applyCameraFov();
@@ -2083,6 +2085,7 @@ document.head.appendChild(rotateStyle);
       cb.addEventListener("change", () => {
         CHEATS[cb.dataset.c] = cb.checked;
         if (cb.dataset.c === "wallhack") applyWallhack();
+        if (cb.dataset.c === "fly" && !cb.checked) { player.flyActive = false; player.vel.y = 0; }
       });
     });
   }
@@ -2268,6 +2271,7 @@ document.head.appendChild(rotateStyle);
     setTimeout(() => { vigEl.style.boxShadow = "inset 0 0 120px 20px rgba(190,20,20,0)"; }, 150);
     if (player.hp <= 0) {
       player.alive = false; player.hp = 0; player.deaths++;
+      player.flyActive = false; player.vel.y = 0;
       updateHpUI();
       addFeed("你 被 击杀");
       startSpectate();
@@ -2315,7 +2319,20 @@ document.head.appendChild(rotateStyle);
   function updateMoneyUI() { moneyEl.textContent = "$" + Math.round(player.money); }
 
   function jump() {
-    if (player.alive && player.onGround && G.phase !== "freeze" && G.phase !== "ended") {
+    if (!player.alive || G.phase === "freeze" || G.phase === "ended") return;
+    const now = performance.now();
+    // 飞天作弊：双击跳跃进入 / 退出自由飞行
+    if (CHEATS.fly) {
+      if (now - player.lastJumpT < 280) {
+        player.flyActive = !player.flyActive;
+        player.lastJumpT = 0;
+        player.vel.y = 0;
+        addFeed(player.flyActive ? "飞行已开启（空格上升 / 下蹲下降）" : "飞行已关闭");
+        return;
+      }
+      player.lastJumpT = now;
+    }
+    if (player.onGround) {
       player.vel.y = JUMP_V; player.onGround = false;
     }
   }
@@ -2652,8 +2669,8 @@ document.head.appendChild(rotateStyle);
     if (!collide(player.pos.x, nz, player.pos.y)) player.pos.z = nz;
 
     const pgh = groundHeight(player.pos.x, player.pos.z, player.pos.y);
-    if (CHEATS.fly) {
-      // 飞天作弊：自由飞行，空格上升、下蹲键下降
+    if (CHEATS.fly && player.flyActive) {
+      // 飞行：自由悬浮，空格上升、下蹲键下降
       const up = isDown("jump"), dn = player.crouch;
       player.vel.y = (up ? 4.5 : 0) - (dn ? 4.5 : 0);
       player.pos.y += player.vel.y * dt;
